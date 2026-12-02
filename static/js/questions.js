@@ -201,6 +201,12 @@
     title.className = "card-title";
     title.textContent = (preview && EXAMPLES.get(world.id)) || world.title;
     button.append(image, title);
+    if (preview) {
+      const reveal = document.createElement("span");
+      reveal.className = "card-reveal";
+      reveal.textContent = "Click to reveal answer";
+      button.append(reveal);
+    }
     button.addEventListener("click", () => openWorld(world));
     const details = document.createElement("details");
     details.className = "card-details";

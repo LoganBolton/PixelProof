@@ -154,6 +154,14 @@ td.delta-negative { color: var(--no); font-weight: 600; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.6rem; }
 .links a, .links span { border: 1px solid var(--ink); border-radius: 4px; padding: .42rem .95rem; font-size: .95rem; font-weight: 500; color: var(--ink); }
 .links a:hover { background: var(--ink); color: #fff; text-decoration: none; }
+.links a { display: inline-flex; align-items: center; gap: .45rem; }
+.links a img { width: 18px; height: 18px; }
+.links a:hover img[src$="github.svg"] { filter: invert(1); }
+.tldr { font-size: 1.2rem; margin: 0; }
+.steps { padding-left: 1.3rem; }
+.steps li { margin-bottom: .35rem; }
+.card-reveal { font-size: .85rem; color: var(--accent); }
+.world-card:hover .card-reveal { text-decoration: underline; }
 .links span { border-color: var(--rule); color: var(--muted); }
 .hero-note { text-align: center; color: var(--muted); font-size: .85rem; margin: .8rem auto 0; }
 .homepage main > section { border-top: 1px solid var(--rule); }

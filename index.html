@@ -105,10 +105,9 @@
   </ul>
   <p class="affil"><sup>1</sup>Auburn University &nbsp; <sup>2</sup>New York University &nbsp; <sup>3</sup>Victoria University of Wellington</p>
   <div class="links">
-    <span>Paper (soon)</span>
-    <a href="https://github.com/ProjectPixelProof/PixelProof">Code</a>
-    <a href="https://huggingface.co/collections/PixelProof/models-and-datasets-6ab5721714129252f17c21fd">Models and data</a>
-    <a href="questions.html">Question gallery</a>
+    <span>arXiv (soon)</span>
+    <a href="https://github.com/ProjectPixelProof/PixelProof"><img src="static/images/github.svg" alt="" width="18" height="18">Code</a>
+    <a href="https://huggingface.co/collections/PixelProof/models-and-datasets-6ab5721714129252f17c21fd"><img src="static/images/huggingface.svg" alt="" width="18" height="18">Models and data</a>
   </div>
 </div></header>
 </div>
@@ -121,22 +120,7 @@
 </div></section>
 
 <section id="tldr"><div class="wrap wide">
-  <h2>TL;DR</h2>
-  <p>We propose a generation loop that writes a visual question and, together with it, a Python program that reads the image and solves it. No model is involved in checking the answer: the program uses only basic image processing and computer vision. If it gets the intended answer from the pixels, the question is kept.</p>
-  <ul class="points">
-    <li><strong>You can choose the reasoning.</strong> Ask for tracing, counting, topology or tracking a state, and the questions need that kind of reasoning to solve.</li>
-    <li><strong>You can choose where to look.</strong> The loop can place the evidence in one small spot, along a path, or spread across the image. <a href="steering.html">Spatial patterns →</a></li>
-    <li><strong>Model mistakes become a difficulty signal.</strong> Show the loop which questions models get wrong, and it writes harder ones.</li>
-    <li><strong>The data is useful for training.</strong> Fine-tuning open models on these questions improves them, both on new questions of this kind and on external benchmarks. <a href="results.html">Results →</a></li>
-  </ul>
-</div></section>
-
-<section id="abstract"><div class="wrap wide">
-  <details class="fold"><summary><h2>Abstract</h2></summary>
-  <p>From pre-training on human-written tokens to reinforcement learning on verifiable rewards (RLVR), cheaply verifiable data is the fuel for current large language models. RLVR works in mathematics and similar domains because the labels are verifiable by construction. Constructing this loop outside math, especially in vision, is an open challenge.</p>
-  <p>We introduce PixelProof, a method that takes human-written prompts and automatically synthesizes new visual-question images in Python, with labels that are verified by the generation loop itself, without human supervision. PixelProof describes a set of questions with three Python programs: a <em>forward program</em> that turns a scene specification into the expected answer, a <em>renderer</em> that draws the image, and an <em>inverse program</em> that works from the image alone, with image-processing tools, to derive its own answer. Comparing the forward answer (what was designed) with the inverse answer (what is observed) self-supervises the generation.</p>
-  <p>Generation can be steered toward a human-defined topic such as music, toward where in the image the evidence lies, and toward harder questions. Five coding agents working across nine visual reasoning directions produced over 2,400 verified question worlds (over 850,000 image–question pairs). Fine-tuning three open-weight models on these questions improves accuracy on held-out questions by 10.7 points on average, and by 1.3 points on average across 15 external benchmarks.</p>
-</details>
+  <p class="tldr"><strong>TL;DR:</strong> We propose a method to make verifiable vision data at scale.</p>
 </div></section>
 
 <section id="questions"><div class="wrap wide">
@@ -169,11 +153,18 @@
   </figure>
 </div>
 <div class="wrap wide">
-  <h3 style="margin:2rem 0 .6rem">An inverse program reading an image</h3>
-  <p class="lead"><a href="animations.html">All 20 animations →</a></p>
+  <h3 style="margin:2.5rem 0 .6rem">Watch one question get verified</h3>
+  <p>This animation replays a single question from start to finish. The question asks how many white piano keys are drawn.</p>
+  <ol class="steps">
+    <li><strong>Scene → forward.</strong> A scene is sampled and the forward program computes the intended answer.</li>
+    <li><strong>Renderer draws.</strong> The scene is drawn as an image.</li>
+    <li><strong>Inverse reads pixels.</strong> A second program sees only the image and measures it step by step to get its own answer.</li>
+    <li><strong>Check.</strong> If the two answers match, the question is kept.</li>
+  </ol>
 </div>
 <div class="wrap wide">
   <div class="ppa" data-src="static/animations/019/manifest.json"></div>
+  <p style="margin:1.25rem 0 0"><a href="animations.html">All 20 animations →</a></p>
 </div></section>
 
 <section id="beyond"><div class="wrap wide">
@@ -199,7 +190,7 @@
 </div></section>
 </main>
 
-<footer><div class="wrap wide">PixelProof · <a href="THIRD_PARTY_NOTICES.md">Credits and asset notices</a></div></footer>
+<footer><div class="wrap wide"><a href="questions.html">Questions</a> · <a href="animations.html">Animations</a> · <a href="programs.html">Programs</a> · <a href="steering.html">Spatial patterns</a> · <a href="3d-scenes-and-photographs.html">3D and photos</a> · <a href="results.html">Results</a> · <a href="THIRD_PARTY_NOTICES.md">Credits</a></div></footer>
 
 <dialog
       id="question-dialog"

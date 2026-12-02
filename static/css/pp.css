@@ -155,6 +155,12 @@ td.delta-negative { color: var(--no); font-weight: 600; }
 .links a, .links span { display: inline-flex; align-items: center; gap: .55rem; height: 42px; padding: 0 22px; background: #fff; border: 1px solid #dbdbdb; border-radius: 4px; font-size: 14px; font-weight: 500; color: #363636; }
 .links a:hover { border-color: #b5b5b5; color: #363636; text-decoration: none; }
 .links img { width: 20px; height: 20px; }
+.how { padding-left: 1.3rem; margin: .8rem 0 0; }
+.how li { margin-bottom: .2rem; }
+.takeaways { padding-left: 1.3rem; margin: 0; }
+.takeaways li { margin-bottom: .7rem; }
+.homepage .catch-figure { margin-top: 1.5rem; }
+.homepage .catch-panel { background: #fff; }
 .tldr { font-size: 1.2rem; margin: 0 0 .8rem; }
 .steps { padding-left: 1.3rem; }
 .steps li { margin-bottom: .35rem; }

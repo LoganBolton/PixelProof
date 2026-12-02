@@ -122,6 +122,11 @@
 <section id="tldr"><div class="wrap wide">
   <p class="tldr"><strong>TL;DR:</strong> We propose a method to make verifiable vision data at scale.</p>
   <p>Models improve fastest where answers can be checked automatically, as in math and code. Images have had no such check: a program can draw a picture and claim an answer, but nothing guarantees that answer is visible in the picture. PixelProof adds the missing check. Every question comes with a second program that must recover the answer from the pixels alone.</p>
+  <ol class="how">
+    <li>A coding agent writes a question and the code that draws it.</li>
+    <li>A second program must find the answer from the image alone.</li>
+    <li>If both answers match, the question is kept.</li>
+  </ol>
 </div></section>
 
 <section id="questions"><div class="wrap wide">
@@ -144,9 +149,20 @@
   </div>
 </div></section>
 
+<section id="takeaways"><div class="wrap wide">
+  <h2>Main takeaways</h2>
+  <ol class="takeaways">
+    <li><strong>Generation can be steered.</strong> Ask for a topic, such as music or sports, or for where in the image the answer lies. 95.5% of questions matched the requested region. <a href="steering.html">Spatial patterns →</a></li>
+    <li><strong>The data is diverse and scalable.</strong> Agents kept producing new questions for the whole run: 1,331 of 1,426 attempts were accepted. Only 16 of 845,650 question pairs were near-duplicates by embedding similarity.</li>
+    <li><strong>The inverse program catches errors coding agents make.</strong> For 29% of kept questions, it flagged a mistake that the agent then fixed.</li>
+  </ol>
+</div>
+<div class="wrap wide">
+  <figure class="catch-figure"><div class="catch-layout"><div class="catch-panel catch-before"><p class="catch-question">“How many separate raised black keys are visible above the seven white keys?”</p><ol class="catch-steps"><li><img src="static/images/method/piano_buggy_image.png" alt="Rendered piano image with five black keys" loading="lazy"><span>Rendered image</span></li><li><img src="static/images/method/piano_buggy_step1_keep.png" alt="Black pixels kept by the inverse program" loading="lazy"><span><b>1</b>Keep black pixels</span></li><li><img src="static/images/method/piano_buggy_step2_blobs.png" alt="Five connected regions, each in its own color" loading="lazy"><span><b>2</b>Group connected regions</span></li><li><img src="static/images/method/piano_buggy_step3_count.png" alt="Five regions numbered one to five" loading="lazy"><span><b>3</b>Count separate keys</span></li></ol><p class="catch-verdict is-fail"><span>Forward <strong>4</strong></span><span class="catch-sign" aria-label="does not equal">≠</span><span>Inverse <strong>5</strong></span><em>Self-check fails</em></p></div><p class="catch-arrow"><span>Agent repairs the renderer</span></p><div class="catch-panel catch-after"><div class="catch-fixed"><img src="static/images/method/piano_fixed_image.png" alt="Repaired piano image with four black keys" loading="lazy"><span>Repaired image</span></div><p class="catch-verdict is-pass"><span>Forward <strong>4</strong></span><span class="catch-sign" aria-label="equals">=</span><span>Inverse <strong>4</strong></span><em>Checks pass</em></p></div></div><figcaption>The forward program says 4 black keys, but the image shows 5. The mismatch exposes a bug in the drawing code, and the agent fixes it.</figcaption></figure>
+</div></section>
+
 <section id="method"><div class="wrap wide">
   <h2>How it works</h2>
-  <p>A coding agent writes each question as programs. The forward program computes the answer from the scene; the inverse program must recover it from the image alone. The question is kept only if the two agree.</p>
 </div>
 <div class="wrap wide">
   <figure>

@@ -157,7 +157,8 @@
         <button type="button" aria-pressed="false" data-i="2"><img src="static/questions/profile-guitar-string-count/sample-3.png" alt="">3</button>
       </div>
     </div>
-    <div class="gv-grid">
+    <div class="gv-grid" id="gv-grid">
+      <svg class="gv-wire" aria-hidden="true"><defs><marker id="gv-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10z" fill="#285bd4"/></marker></defs><path id="gv-wire-path" fill="none" stroke="#285bd4" stroke-width="2" marker-end="url(#gv-head)"/><text id="gv-wire-label" text-anchor="middle">Pixels only</text></svg>
       <div class="gv-col gv-fwd">
         <h3 class="gv-scene-title">Scene</h3>
         <dl class="gv-scene">
@@ -196,9 +197,25 @@
   </div>
   <script>
   (function () {
-    var root = document.getElementById("gv"), items = null;
+    var root = document.getElementById("gv"), items = null, current = 0;
+    /* Arrow from the boxed bridge on the guitar to the magnified bridge. */
+    function wire() {
+      if (!items) return;
+      var it = items[current], g = document.getElementById("gv-grid").getBoundingClientRect();
+      var v = root.querySelector(".gv-view").getBoundingClientRect(), c = document.getElementById("gv-crop").getBoundingClientRect();
+      var x1 = v.left - g.left + (it.crop[0] + it.crop[2]) / 512 * v.width + 2;
+      var y1 = v.top - g.top + (it.crop[1] + it.crop[3] / 2) / 512 * v.height;
+      var xr = v.right - g.left + 4, x2 = c.left - g.left - 5, y2 = c.top - g.top + c.height / 2, mid = (xr + x2) / 2;
+      document.getElementById("gv-wire-path").setAttribute("d",
+        "M" + x1 + " " + y1 + "H" + xr + "C" + mid + " " + y1 + " " + mid + " " + y2 + " " + (x2 - 14) + " " + y2 + "H" + x2);
+      var label = document.getElementById("gv-wire-label");
+      label.setAttribute("x", mid); label.setAttribute("y", y2 - 9);
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(wire).observe(document.getElementById("gv-grid"));
+    document.getElementById("gv-image").addEventListener("load", wire);
     function show(i) {
       if (!items) return;
+      current = i;
       var it = items[i];
       root.querySelectorAll(".gv-pick button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.i === i)); });
       root.querySelectorAll("[data-gv=count]").forEach(function (n) { n.textContent = it.answer; });
@@ -212,6 +229,7 @@
       var v = it.pixels[1].map(function (rgb) { return (rgb[0] + rgb[1] + rgb[2]) / 3; });
       document.getElementById("gv-line").setAttribute("points",
         v.map(function (x, j) { return (j * 344 / (v.length - 1)).toFixed(1) + "," + (90 - x / 255 * 80).toFixed(1); }).join(" "));
+      wire();
     }
     root.querySelectorAll(".gv-pick button").forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.i); }); });
     fetch("data/method-pixels.json").then(function (r) { return r.json(); }).then(function (d) { items = d.instances; show(0); }).catch(function () {});

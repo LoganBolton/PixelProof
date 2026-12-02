@@ -238,14 +238,7 @@
       item.append(button, actions);
       return item;
     }
-    const details = document.createElement("details");
-    details.className = "card-details";
-    const summary = document.createElement("summary");
-    summary.textContent = "More details";
-    const question = document.createElement("p");
-    question.textContent = world.question;
-    details.append(summary, question);
-    item.append(button, details);
+    item.append(button);
     return item;
   }
 

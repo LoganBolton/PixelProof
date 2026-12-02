@@ -645,3 +645,11 @@ main h4 { margin: 1.25rem 0 .4rem; }
 .gv-ans { padding: 1rem .8rem; gap: .35rem; }
 .gv-alt .gv-match strong { font-size: 1.12rem; white-space: nowrap; }
 .gv-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* a little more room for the rendered image */
+@media (min-width: 821px) {
+  .gv-grid { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.4fr) auto minmax(0, 1.15fr); }
+  .gv-alt .gv-grid { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, 1.5fr); }
+}
+.gv-scene { font-size: .76rem; }
+.gv-scene div { gap: .6rem; }
+.gv-scene dd { white-space: nowrap; }

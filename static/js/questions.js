@@ -316,6 +316,19 @@
       )
         throw new Error("Invalid catalog");
       state.worlds = data.worlds;
+      if (preview) {
+        // On the homepage, list questions already shown higher up the page last,
+        // so the gallery opens on ones the reader has not seen yet.
+        const seen = new Set([
+          ...EXAMPLES.keys(),
+          "profile-linked-ring-panel",
+          "profile-conditioned-fragmented-circle-center-cdefdbd958",
+        ]);
+        state.worlds = [
+          ...data.worlds.filter((world) => !seen.has(world.id)),
+          ...data.worlds.filter((world) => seen.has(world.id)),
+        ];
+      }
       state.worlds.forEach((world) => {
         world.searchText =
           `${world.title} ${world.question} ${(world.additionalQuestions || []).join(" ")} ${world.profile || ""} ${world.generator}`.toLowerCase();

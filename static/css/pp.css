@@ -396,3 +396,4 @@ main h4 { margin: 1.25rem 0 .4rem; }
 :is(.bl-card, .hard-card, .photo-world, .inverse-example):first-child { border-top: 0; margin-top: 0; padding-top: 0; }
 
 #tldr p, #tldr ol { max-width: none; }
+.homepage .catch-figure figcaption { text-align: center; }

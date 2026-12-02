@@ -94,11 +94,18 @@
     T.render = [T.scene[1], T.scene[1] + n * dt + 1.2];
     T.dt = dt;
     var inv0 = T.render[1], scan = 1.5, beat = 4.5, fin = 5.0;
-    T.inverse = [inv0, inv0 + scan + k * beat + fin];
+    /* A step with a `reveal` list highlights its regions one at a time, pauses, then shows its labels. */
+    T.step = 0.3; T.pause = 1.0;
     T.scan = [inv0, inv0 + scan];
     T.beats = [];
-    for (var j = 0; j < k; j++) T.beats.push([inv0 + scan + j * beat, inv0 + scan + (j + 1) * beat]);
-    T.fin = [inv0 + scan + k * beat, T.inverse[1]];
+    var at = inv0 + scan;
+    for (var j = 0; j < k; j++) {
+      var rv = m.inverse.beats[j].reveal;
+      var len = rv ? 0.4 + rv.length * T.step + T.pause + 3.2 : beat;
+      T.beats.push([at, at + len]); at += len;
+    }
+    T.inverse = [inv0, at + fin];
+    T.fin = [at, T.inverse[1]];
     T.check = [T.inverse[1], T.inverse[1] + 5.5];
     this.T = T;
     this.duration = T.check[1];
@@ -141,6 +148,16 @@
       var g = el('div', 'ppa-grid');
       g.innerHTML = '<img src="' + esc(self.url(b.grid)) + '" alt=""><span>' + esc(b.fn) + '(…) → ' + esc(b.note.split(' returned')[0]) + '</span>';
       g.style.opacity = 0; st.appendChild(g); return g;
+    });
+    /* One tile per region of a `reveal` step: a window onto that step's overlay image. */
+    this.tiles = m.inverse.beats.map(function (b) {
+      return (b.reveal || []).map(function (r) {
+        var w = r[2] - r[0], h = r[3] - r[1], d = el('div', 'ppa-tile');
+        d.style.cssText = 'left:' + (r[0] * 100) + '%;top:' + (r[1] * 100) + '%;width:' + (w * 100) + '%;height:' + (h * 100) + '%;opacity:0;' +
+          'background-image:url("' + self.url(b.overlay) + '");background-size:' + (100 / w) + '% ' + (100 / h) + '%;' +
+          'background-position:' + (w < 1 ? r[0] / (1 - w) * 100 : 0) + '% ' + (h < 1 ? r[1] / (1 - h) * 100 : 0) + '%';
+        st.appendChild(d); return d;
+      });
     });
     this.marks = m.inverse.beats.map(function (b) {
       return (b.marks || []).map(function (mk) {
@@ -342,10 +359,13 @@
     var B = T.beats, k = B.length;
     for (var j = 0; j < k; j++) {
       var a = B[j][0], b = B[j][1];
-      var oo = win(t, a, b, 0.4, 0.35);
+      var tiles = this.tiles[j], shown = a + 0.4 + tiles.length * T.step;
+      var oo = tiles.length ? win(t, shown, b, 0.5, 0.35) : win(t, a, b, 0.4, 0.35);
       this.overlays[j].style.opacity = oo;
+      tiles.forEach(function (d, q) { d.style.opacity = win(t, a + 0.4 + q * T.step, b, 0.18, 0.35); });
+      var labels = tiles.length ? shown + T.pause : a + 0.45;
       this.marks[j].forEach(function (d, q) {
-        var mq = win(t, a + 0.45 + q * 0.12, b, 0.3, 0.3);
+        var mq = win(t, labels + q * 0.12, b, 0.3, 0.3);
         d.style.opacity = mq;
         d.style.transform = 'translate(-50%, -50%) scale(' + (0.85 + 0.15 * mq).toFixed(3) + ')';
       });

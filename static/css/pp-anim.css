@@ -218,3 +218,5 @@ body .ppa.ppa .ppa-time, body .ppa.ppa .ppa-speed { display: none; }
 body .ppa.ppa .ppa-head { border-bottom: 0; padding-bottom: 0; }
 body .ppa.ppa .ppa-title { color: var(--ppa-muted); font-size: 17px; font-weight: 500; }
 body .ppa.ppa .ppa-now { padding-top: 8px; }
+
+body .ppa.ppa .ppa-tile { position: absolute; background-repeat: no-repeat; pointer-events: none; }

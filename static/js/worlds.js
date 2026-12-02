@@ -28,6 +28,11 @@
     return c;
   }
   function near(c, tol) { return function (r, g, b) { return Math.abs(r - c[0]) + Math.abs(g - c[1]) + Math.abs(b - c[2]) < tol; }; }
+  /* Pixel belongs to colour c when it is closer to c than to the other ring colour. */
+  function nearer(c, other, tol) {
+    function d(r, g, b, k) { return Math.abs(r - k[0]) + Math.abs(g - k[1]) + Math.abs(b - k[2]); }
+    return function (r, g, b) { var x = d(r, g, b, c); return x < tol && x < d(r, g, b, other); };
+  }
   function code(text) {
     /* Drop docstrings and blank lines so the forward program fits its box. */
     return text.split("\n").filter(function (l) { return l.trim() && !/^\s*"""/.test(l); }).join("\n");
@@ -36,39 +41,41 @@
   var WORLDS = {
     "profile-linked-ring-panel": {
       question: "Which panel contains interlocked rings?", size: [1060, 220],
+      crop: [0, 0, 848, 220],  /* show the first four panels only, to keep the walkthrough simple */
+      shown: function (m) { return m.panels.slice(0, 4); },
       scene: function (m) {
-        return m.panels.map(function (p) {
+        return this.shown(m).map(function (p) {
           var on = "panel-" + p.panel === m.answer;
           return '<div' + (on ? ' class="hot"' : "") + "><dt>panels[" + (p.panel - 1) + "].linked</dt><dd>" + on + "</dd></div>";
         }).join("");
       },
       overlay: function (m) {
-        return m.panels.map(function (p) {
+        return this.shown(m).map(function (p) {
           var on = "panel-" + p.panel === m.answer, b = p.box;
           return '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" fill="none" stroke="' +
             (on ? MAGENTA : "#8b8f98") + '" stroke-width="' + (on ? 6 : 3) + '"' + (on ? "" : ' stroke-dasharray="10 8"') + "/>";
         }).join("");
       },
       inverse: function (m, image, box) {
-        var S = this.size;
-        box.append(el("p", "gv-step", "1. Cut the image into its five panels"));
-        var crops = el("div", "gv-five");
-        m.panels.forEach(function (p) { crops.append(el("div", "gv-cell", svg(p.box, img(m.image, S[0], S[1])) + "<span>Panel " + p.panel + "</span>")); });
+        var S = this.size, shown = this.shown(m);
+        box.append(el("p", "gv-step", "1. Cut the image into its panels"));
+        var crops = el("div", "gv-five gv-four");
+        shown.forEach(function (p) { crops.append(el("div", "gv-cell", svg(p.box, img(m.image, S[0], S[1])) + "<span>Panel " + p.panel + "</span>")); });
         box.append(crops);
         box.append(el("p", "gv-step", "2. Split each panel into its two ring colours, and count the connected pieces"));
         [0, 1].forEach(function (k) {
-          var row = el("div", "gv-five");
-          m.panels.forEach(function (p) {
+          var row = el("div", "gv-five gv-four");
+          shown.forEach(function (p) {
             var cell = el("div", "gv-cell");
-            cell.append(mask(image, p.box, near(p.colors[k], 110), p.colors[k]));
+            cell.append(mask(image, p.box, nearer(p.colors[k], p.colors[1 - k], 150), p.colors[k]));
             cell.append(el("span", p.counts[k] > 1 ? "is-bad" : "is-good", p.counts[k] + (p.counts[k] === 1 ? " piece" : " pieces")));
             row.append(cell);
           });
           box.append(row);
         });
         box.append(el("p", "gv-step", "3. One unbroken piece of each colour means the rings are interlocked"));
-        var verdict = el("div", "gv-five");
-        m.panels.forEach(function (p) {
+        var verdict = el("div", "gv-five gv-four");
+        shown.forEach(function (p) {
           var on = p.counts[0] === 1 && p.counts[1] === 1;
           verdict.append(el("div", "gv-chip " + (on ? "is-good" : "is-off"), p.counts.join(" + ") + "<br>" + (on ? "interlocked" : "stacked")));
         });

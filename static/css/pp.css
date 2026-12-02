@@ -644,3 +644,4 @@ main h4 { margin: 1.25rem 0 .4rem; }
 .gv-match > span { text-wrap: balance; line-height: 1.35; max-width: 16rem; }
 .gv-ans { padding: 1rem .8rem; gap: .35rem; }
 .gv-alt .gv-match strong { font-size: 1.12rem; white-space: nowrap; }
+.gv-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }

@@ -14,6 +14,18 @@
       "feedback-breach-relevel-depth",
       "If the red column is removed, what is the water level above the arrow?",
     ],
+    [
+      "steered-marked-articulation-search",
+      "Which island would split in two if its gold-pinned cell were removed?",
+    ],
+    [
+      "feedback-dihedral-composed-match",
+      "Which shape is the top one rotated 90° clockwise, then flipped vertically?",
+    ],
+    [
+      "profile-band-checkpoint-count",
+      "How many black points are inside the blue band?",
+    ],
   ]);
   const BATCH_SIZE = preview ? EXAMPLES.size : 48;
   const CACHE_SIZE = 32;

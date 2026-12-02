@@ -214,3 +214,7 @@ body .ppa.ppa p, body .ppa.ppa h3, body .ppa.ppa pre, body .ppa.ppa ul, body .pp
 body .ppa.ppa h3 { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 
 body .ppa.ppa .ppa-time, body .ppa.ppa .ppa-speed { display: none; }
+
+body .ppa.ppa .ppa-head { border-bottom: 0; padding-bottom: 0; }
+body .ppa.ppa .ppa-title { color: var(--ppa-muted); font-size: 17px; font-weight: 500; }
+body .ppa.ppa .ppa-now { padding-top: 8px; }

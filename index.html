@@ -159,39 +159,38 @@
     </div>
     <div class="gv-grid">
       <div class="gv-col gv-fwd">
-        <h3>Forward program</h3>
-        <p class="gv-sub">Reads the scene</p>
+        <h3 class="gv-scene-title">Scene</h3>
         <dl class="gv-scene">
           <div class="hot"><dt>string_count</dt><dd data-gv="count">6</dd></div>
           <div><dt>string_span</dt><dd id="gv-span">36</dd></div>
           <div><dt>offset_x</dt><dd id="gv-offset">-23</dd></div>
         </dl>
+        <i class="gv-vline gv-vshort" aria-hidden="true"></i>
+        <h3>Forward program</h3>
         <code>return scene["string_count"]</code>
+        <i class="gv-vline" aria-hidden="true"></i>
       </div>
-      <div class="gv-arrow gv-r1"><span>Renderer draws</span><b aria-hidden="true">→</b></div>
+      <div class="gv-arrow gv-r1"><span>Renderer</span></div>
       <div class="gv-col gv-img">
         <h3>Rendered image</h3>
-        <p class="gv-sub">The only input to the inverse</p>
         <div class="gv-view">
           <img id="gv-image" src="static/questions/profile-guitar-string-count/sample-1.png" alt="Rendered guitar for the selected variation">
           <svg viewBox="0 0 512 512" aria-hidden="true"><rect id="gv-box" x="172" y="390" width="122" height="46" fill="none" stroke="#285bd4" stroke-width="4"/></svg>
         </div>
       </div>
-      <div class="gv-arrow gv-r2"><span>Pixels only</span><b aria-hidden="true">→</b></div>
+      <div class="gv-arrow gv-r2"><span>Pixels only</span></div>
       <div class="gv-col gv-inv">
         <h3>Inverse program</h3>
-        <p class="gv-sub">Reads the image</p>
         <p class="gv-step">1. Find the bridge</p>
         <svg id="gv-crop" class="gv-crop" viewBox="172 390 122 46" role="img" aria-label="Magnified pixels around the guitar bridge"><image id="gv-crop-img" href="static/questions/profile-guitar-string-count/sample-1.png" width="512" height="512"/></svg>
         <p class="gv-step">2. Count the dark dips</p>
         <svg class="gv-trace" viewBox="0 0 344 100" role="img" aria-label="Brightness across the bridge; each dip is a string"><line x1="0" x2="344" y1="57" y2="57" stroke="#9db4dd" stroke-dasharray="4 5"/><polyline id="gv-line" points="" fill="none" stroke="#285bd4" stroke-width="2"/></svg>
+        <i class="gv-vline" aria-hidden="true"></i>
       </div>
-      <div class="gv-down gv-d1" aria-hidden="true">↓</div>
-      <div class="gv-down gv-d2" aria-hidden="true">↓</div>
       <div class="gv-ans gv-a1"><span>Forward answer</span><strong data-gv="count">6</strong></div>
-      <div class="gv-arrow gv-r3" aria-hidden="true"><b>→</b></div>
+      <div class="gv-arrow gv-r3" aria-hidden="true"></div>
       <div class="gv-match"><strong><span data-gv="count">6</span> = <span data-gv="count">6</span> <i>✓</i></strong><span>Answers match, so the question is kept</span></div>
-      <div class="gv-arrow gv-r4" aria-hidden="true"><b>←</b></div>
+      <div class="gv-arrow gv-r4" aria-hidden="true"></div>
       <div class="gv-ans gv-a2"><span>Inverse answer</span><strong data-gv="count">6</strong></div>
     </div>
   </div>

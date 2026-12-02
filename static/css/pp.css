@@ -411,3 +411,35 @@ main h4 { margin: 1.25rem 0 .4rem; }
 
 /* one question, many variations */
 .var-key { max-width: none; background: #fff; border: 1px solid #d5cfc1; border-radius: 6px; padding: .8rem 1.1rem; font-weight: 500; }
+
+/* 3D scenes and photographs: looping pipelines */
+.pipes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.pipe { margin: 0; background: #fff; border: 1px solid #d5cfc1; border-radius: 8px; padding: 1.1rem; box-shadow: 0 2px 8px rgba(40, 35, 20, .06); }
+.homepage .pipe figcaption { color: var(--ink); font-size: .95rem; margin: 0 0 1rem; }
+.pipe figcaption strong { display: block; font-size: 1.05rem; }
+.pipe-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .8rem; align-items: center; }
+.pipe-box { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+.pipe-box img, .pipe-box pre { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--rule); border-radius: 4px; margin: 0; }
+.pipe-box > span { font-size: .8rem; color: var(--muted); text-align: center; }
+.pipe-code pre { background: #1f2430; color: #e6e9ef; padding: .8rem; font-size: clamp(.55rem, 1vw, .72rem); line-height: 1.7; overflow: hidden; white-space: pre; }
+.pipe-code code { background: none; color: inherit; padding: 0; font-size: inherit; }
+.pipe-code code span { display: inline-block; overflow: hidden; white-space: pre; vertical-align: bottom; max-width: 100%; animation: pipe-type 9s steps(30, end) infinite both; }
+.pipe-code code span:nth-child(2) { animation-name: pipe-type2; }
+.pipe-code code span:nth-child(3) { animation-name: pipe-type3; }
+.pipe-code code span:nth-child(4) { animation-name: pipe-type4; }
+.pipe-code code span:nth-child(5) { animation-name: pipe-type5; }
+.pipe-arrow { display: flex; flex-direction: column; align-items: center; gap: .3rem; font-size: .78rem; font-weight: 600; color: var(--ink); animation: pipe-arrow 9s ease infinite both; }
+.pipe-arrow img { width: 26px; height: 26px; }
+.pipe-arrow i { display: block; width: 3.2rem; height: 2px; background: var(--ink); position: relative; margin-top: .2rem; }
+.pipe-arrow i::after { content: ""; position: absolute; right: -1px; top: -4px; border-left: 8px solid var(--ink); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.pipe-out img { animation: pipe-out 9s ease infinite both; }
+.pipe-q { color: var(--muted); font-size: .92rem; margin: .9rem 0 0; text-align: center; max-width: none; }
+@keyframes pipe-arrow { 0%, 30% { opacity: 0; transform: translateX(-10px); } 40%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes pipe-out { 0%, 46% { opacity: 0; filter: blur(8px); transform: scale(.96); } 62%, 94% { opacity: 1; filter: none; transform: none; } 100% { opacity: 0; } }
+@keyframes pipe-type  { 0% { max-width: 0; } 5%, 100% { max-width: 100%; } }
+@keyframes pipe-type2 { 0%, 5% { max-width: 0; } 11%, 100% { max-width: 100%; } }
+@keyframes pipe-type3 { 0%, 11% { max-width: 0; } 18%, 100% { max-width: 100%; } }
+@keyframes pipe-type4 { 0%, 18% { max-width: 0; } 24%, 100% { max-width: 100%; } }
+@keyframes pipe-type5 { 0%, 24% { max-width: 0; } 30%, 100% { max-width: 100%; } }
+@media (max-width: 760px) { .pipes { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .pipe-arrow, .pipe-out img, .pipe-code code span { animation: none; } }

@@ -371,15 +371,33 @@
 
 <section id="beyond"><div class="wrap wide">
   <h2>3D scenes and photographs</h2>
-  <p>The same loop works in Blender and on photographs. <a href="3d-scenes-and-photographs.html">More examples →</a></p>
 </div>
 <div class="wrap wide">
-  <div class="row">
-    <figure><img src="static/blender/rings/1.jpg" width="1024" height="1024" loading="lazy" alt="Blender render of two metal rings"><figcaption>Are the two rings linked?</figcaption></figure>
-    <figure><img src="static/blender/pulley/1.jpg" width="1024" height="1024" loading="lazy" alt="Blender render of a pulley system"><figcaption>How much does the pulley multiply the force?</figcaption></figure>
-    <figure><img src="static/photographs/cup_two_handles_1_rendering.jpg" width="768" height="768" loading="lazy" alt="Program rendering of a cup"><figcaption>Rendering: does the cup have two handles?</figcaption></figure>
-    <figure><img src="static/photographs/cup_two_handles_1_photograph.jpg" width="768" height="768" loading="lazy" alt="Photograph of the same cup"><figcaption>Same scene, as a photograph</figcaption></figure>
+  <div class="pipes">
+    <figure class="pipe">
+      <figcaption><strong>Photographs</strong> An image-editing model turns the agent's rendering into a photo.</figcaption>
+      <div class="pipe-row">
+        <div class="pipe-box"><img src="static/photographs/cup_two_handles_1_rendering.jpg" width="768" height="768" loading="lazy" alt="The agent's rendering of a cup"><span>Rendering</span></div>
+        <div class="pipe-arrow"><img src="static/images/openai.svg" alt="" width="26" height="26"><span>GPT Image</span><i aria-hidden="true"></i></div>
+        <div class="pipe-box pipe-out"><img src="static/photographs/cup_two_handles_1_photograph.jpg" width="768" height="768" loading="lazy" alt="Photograph of the same cup"><span>Photograph</span></div>
+      </div>
+      <p class="pipe-q"><em>Question: Does the cup have two handles?</em></p>
+    </figure>
+    <figure class="pipe">
+      <figcaption><strong>3D scenes</strong> The agent writes a Blender program, and Blender renders it.</figcaption>
+      <div class="pipe-row">
+        <div class="pipe-box pipe-code"><pre aria-label="Sketch of a Blender program"><code><span>import bpy</span>
+<span>ring("brass")</span>
+<span>ring("steel", tilt=90)</span>
+<span>camera(); light()</span>
+<span>bpy.ops.render.render()</span></code></pre><span>Blender program</span></div>
+        <div class="pipe-arrow"><img src="static/images/blender.svg" alt="" width="26" height="26"><span>Blender</span><i aria-hidden="true"></i></div>
+        <div class="pipe-box pipe-out"><img src="static/blender/rings/1.jpg" width="1024" height="1024" loading="lazy" alt="Blender render of two metal rings"><span>Render</span></div>
+      </div>
+      <p class="pipe-q"><em>Question: Are the two rings linked?</em></p>
+    </figure>
   </div>
+  <p style="margin:1.25rem 0 0"><a class="more-link" href="3d-scenes-and-photographs.html">More examples →</a></p>
 </div></section>
 
 <section id="citation"><div class="wrap wide">

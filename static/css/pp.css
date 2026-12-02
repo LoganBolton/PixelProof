@@ -152,12 +152,10 @@ td.delta-negative { color: var(--no); font-weight: 600; }
 .authors sup, .affil sup { color: var(--muted); font-size: .7em; }
 .affil { color: var(--muted); font-size: .95rem; margin: 0 auto; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.6rem; }
-.links a, .links span { border: 1px solid var(--ink); border-radius: 4px; padding: .42rem .95rem; font-size: .95rem; font-weight: 500; color: var(--ink); }
-.links a:hover { background: var(--ink); color: #fff; text-decoration: none; }
-.links a { display: inline-flex; align-items: center; gap: .45rem; }
-.links a img { width: 18px; height: 18px; }
-.links a:hover img[src$="github.svg"] { filter: invert(1); }
-.tldr { font-size: 1.2rem; margin: 0; }
+.links a, .links span { display: inline-flex; align-items: center; gap: .55rem; height: 42px; padding: 0 22px; background: #fff; border: 1px solid #dbdbdb; border-radius: 4px; font-size: 14px; font-weight: 500; color: #363636; }
+.links a:hover { border-color: #b5b5b5; color: #363636; text-decoration: none; }
+.links img { width: 20px; height: 20px; }
+.tldr { font-size: 1.2rem; margin: 0 0 .8rem; }
 .steps { padding-left: 1.3rem; }
 .steps li { margin-bottom: .35rem; }
 .card-reveal { font-size: .85rem; color: var(--accent); }

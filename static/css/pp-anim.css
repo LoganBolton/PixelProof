@@ -44,6 +44,16 @@ body .ppa.ppa .ppa-qtoggle { appearance: none; border: 0; background: none; padd
   color: var(--ppa-pixels); cursor: pointer; }
 body .ppa.ppa .ppa-qtoggle:hover { text-decoration: underline; }
 
+/* big step banner */
+body .ppa.ppa .ppa-now { display: flex; align-items: center; gap: 14px; padding: 16px 24px; border-bottom: 1px solid var(--ppa-line);
+  font-size: clamp(20px, 2.6vw, 30px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
+body .ppa.ppa .ppa-now i { font-style: normal; flex: none; display: grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%;
+  color: #fff; font-size: .8em; }
+body .ppa.ppa .ppa-now.scene, body .ppa.ppa .ppa-now.render { color: var(--ppa-scene); }
+body .ppa.ppa .ppa-now.scene i, body .ppa.ppa .ppa-now.render i { background: var(--ppa-scene); }
+body .ppa.ppa .ppa-now.inverse { color: var(--ppa-pixels); } body .ppa.ppa .ppa-now.inverse i { background: var(--ppa-pixels); }
+body .ppa.ppa .ppa-now.check { color: var(--ppa-positive); } body .ppa.ppa .ppa-now.check i { background: var(--ppa-positive); }
+
 /* body */
 body .ppa.ppa .ppa-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 body .ppa.ppa .ppa-stagewrap { position: relative; background: var(--ppa-wash); border-right: 1px solid var(--ppa-line);

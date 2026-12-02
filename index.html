@@ -105,7 +105,7 @@
   </ul>
   <p class="affil"><sup>1</sup>Auburn University &nbsp; <sup>2</sup>New York University &nbsp; <sup>3</sup>Victoria University of Wellington</p>
   <div class="links">
-    <span>arXiv (soon)</span>
+    <span><img src="static/images/arxiv.svg" alt="" width="18" height="18">arXiv (soon)</span>
     <a href="https://github.com/ProjectPixelProof/PixelProof"><img src="static/images/github.svg" alt="" width="18" height="18">Code</a>
     <a href="https://huggingface.co/collections/PixelProof/models-and-datasets-6ab5721714129252f17c21fd"><img src="static/images/huggingface.svg" alt="" width="18" height="18">Models and data</a>
   </div>
@@ -121,6 +121,7 @@
 
 <section id="tldr"><div class="wrap wide">
   <p class="tldr"><strong>TL;DR:</strong> We propose a method to make verifiable vision data at scale.</p>
+  <p>Models improve fastest where answers can be checked automatically, as in math and code. Images have had no such check: a program can draw a picture and claim an answer, but nothing guarantees that answer is visible in the picture. PixelProof adds the missing check. Every question comes with a second program that must recover the answer from the pixels alone.</p>
 </div></section>
 
 <section id="questions"><div class="wrap wide">
@@ -152,15 +153,10 @@
     <img src="static/images/paper/method.png" width="2247" height="880" alt="Diagram of a question world: sampler and forward program, renderer, inverse program, and the verifier that compares the two answers.">
   </figure>
 </div>
-<div class="wrap wide">
-  <h3 style="margin:2.5rem 0 .6rem">Watch one question get verified</h3>
-  <p>This animation replays a single question from start to finish. The question asks how many white piano keys are drawn.</p>
-  <ol class="steps">
-    <li><strong>Scene → forward.</strong> A scene is sampled and the forward program computes the intended answer.</li>
-    <li><strong>Renderer draws.</strong> The scene is drawn as an image.</li>
-    <li><strong>Inverse reads pixels.</strong> A second program sees only the image and measures it step by step to get its own answer.</li>
-    <li><strong>Check.</strong> If the two answers match, the question is kept.</li>
-  </ol>
+</section>
+
+<section id="animation"><div class="wrap wide">
+  <h2>Watch one question get verified</h2>
 </div>
 <div class="wrap wide">
   <div class="ppa" data-src="static/animations/019/manifest.json"></div>

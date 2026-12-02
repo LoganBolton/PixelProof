@@ -60,14 +60,14 @@
     this.build();
     this.fit();
     /* Until it first plays, show a poster state (scene and forward answer) instead of a blank stage. */
-    this.renderAt(this.T.scene[0] + 2.4);
+    this.renderAt(this.T.scene[0] + 4);
     this.fresh = true;
   }
 
   /* Give the side panel the height of its tallest state, so nothing is clipped and nothing jumps. */
   Player.prototype.fit = function () {
     var T = this.T, side = this.panes.scene.parentNode, need = 0, self = this;
-    var probes = [T.scene[0] + 2.5, T.render[0] + (T.render[1] - T.render[0]) * 0.9, T.fin[0] + 2, T.check[0] + 1];
+    var probes = [T.scene[0] + 4, T.render[0] + (T.render[1] - T.render[0]) * 0.9, T.fin[0] + 2, T.check[0] + 1];
     T.beats.forEach(function (b) { probes.push(b[0] + 1); });
     side.style.minHeight = '';
     probes.forEach(function (t) {
@@ -83,18 +83,18 @@
 
   Player.prototype.plan = function () {
     var m = this.m, n = m.render.frames.length, k = m.inverse.beats.length;
-    var dt = clamp(6.2 / n, 0.1, 0.62);
+    var dt = clamp(11 / n, 0.18, 1.1);
     var T = {};
-    T.scene = [0, 3.6];
-    T.render = [T.scene[1], T.scene[1] + n * dt + 0.9];
+    T.scene = [0, 6];
+    T.render = [T.scene[1], T.scene[1] + n * dt + 2];
     T.dt = dt;
-    var inv0 = T.render[1], scan = 0.9, beat = 2.5, fin = 3.0;
+    var inv0 = T.render[1], scan = 1.5, beat = 4.5, fin = 5.0;
     T.inverse = [inv0, inv0 + scan + k * beat + fin];
     T.scan = [inv0, inv0 + scan];
     T.beats = [];
     for (var j = 0; j < k; j++) T.beats.push([inv0 + scan + j * beat, inv0 + scan + (j + 1) * beat]);
     T.fin = [inv0 + scan + k * beat, T.inverse[1]];
-    T.check = [T.inverse[1], T.inverse[1] + 3.4];
+    T.check = [T.inverse[1], T.inverse[1] + 5.5];
     this.T = T;
     this.duration = T.check[1];
   };
@@ -108,19 +108,12 @@
 
     var head = el('div', 'ppa-head');
     var tr = el('div', 'ppa-titlerow');
-    tr.appendChild(el('h3', 'ppa-title', esc(m.title)));
+    tr.appendChild(el('h3', 'ppa-title', esc(m.headline || m.title)));
     head.appendChild(tr);
-    var q = el('p', 'ppa-q', '“' + esc(m.question) + '”');
-    head.appendChild(q);
-    var qt = el('button', 'ppa-qtoggle', 'Show full question');
-    qt.type = 'button';
-    qt.addEventListener('click', function () {
-      var open = q.classList.toggle('is-open');
-      qt.textContent = open ? 'Show less' : 'Show full question';
-    });
-    head.appendChild(qt);
     if (m.hold_back) head.appendChild(el('p', 'ppa-hold', '<b>Held back from the showcase.</b> ' + esc(m.hold_back)));
     r.appendChild(head);
+    this.now = el('div', 'ppa-now');
+    r.appendChild(this.now);
 
     var body = el('div', 'ppa-body');
     var sw = el('div', 'ppa-stagewrap');
@@ -156,11 +149,7 @@
     this.blank = el('div', 'ppa-layer');
     this.blank.style.background = 'repeating-linear-gradient(135deg, #fbfbfc 0 10px, #f3f4f7 10px 20px)';
     st.appendChild(this.blank);
-    this.blankTxt = el('div', 'ppa-grid', '<span style="color:#b65b25">No pixels yet: the answer comes from the scene</span>');
-    this.blankTxt.style.background = 'transparent';
-    st.appendChild(this.blankTxt);
     sw.appendChild(st);
-    this.tag = el('div', 'ppa-stagetag'); sw.appendChild(this.tag);
     body.appendChild(sw);
 
     var side = el('div', 'ppa-side');
@@ -258,22 +247,13 @@
   Player.prototype.fillStatic = function () {
     var m = this.m;
     this.panes.scene.innerHTML =
-      '<p class="ppa-phase scene"><i>1</i>Scene and forward program</p>' +
-      '<p class="ppa-lede">A sampled scene specification. The forward program computes the answer from it, before any pixel exists.</p>' +
-      '<p class="ppa-label">Scene specification</p><pre class="ppa-code scene">' + esc(m.scene) + '</pre>' +
+      '<p class="ppa-label">Scene</p><pre class="ppa-code scene">' + esc(m.scene) + '</pre>' +
       '<p class="ppa-label">Forward program</p><pre class="ppa-code fwd">' + hl(m.forward.code) + '</pre>' +
-      '<div class="ppa-result" data-k="fres">Forward answer <span class="ppa-chip scene">' + esc(m.forward.answer) + '</span></div>';
+      '<div class="ppa-result" data-k="fres">Answer <span class="ppa-chip scene">' + esc(m.forward.answer) + '</span></div>';
     this.fres = this.panes.scene.querySelector('[data-k=fres]');
     this.panes.check.innerHTML =
-      '<p class="ppa-phase check"><i>4</i>Self-check</p>' +
-      '<p class="ppa-lede">The two programs never share code. One reads the scene, the other reads only the pixels.</p>' +
       '<div class="ppa-verdict"><div class="fw"><small>Forward</small><strong>' + esc(m.forward.answer) + '</strong></div>' +
-      '<span class="eq">=</span><div class="iv"><small>Inverse</small><strong>' + esc(m.inverse.answer) + '</strong></div>' + CHECK_SVG + '</div>' +
-      (m.render.mode === 'saved' ?
-        '<p class="ppa-fineprint">Recorded answer: <b>' + esc(m.answer) + '</b>. The inverse program’s values above were recorded while ' +
-        'its own code ran on the saved image. The scene, the forward answer and the image are the saved record; the renderer was not run again.</p>' :
-        '<p class="ppa-fineprint">Recorded answer: <b>' + esc(m.answer) + '</b>. The renderer’s drawing calls and the inverse program’s ' +
-        'values above were recorded while the world’s own code ran on this scene; the image is the exact one shown to models.</p>');
+      '<span class="eq">=</span><div class="iv"><small>Inverse</small><strong>' + esc(m.inverse.answer) + '</strong></div>' + CHECK_SVG + '</div>';
   };
 
   Player.prototype.renderPane = function (key, html) {
@@ -296,12 +276,11 @@
       self.panes[p].style.visibility = o > 0 ? 'visible' : 'hidden';
       self.panes[p].style.transform = 'translateY(' + ((1 - o) * 6).toFixed(2) + 'px)';
     });
-    this.fres.style.opacity = ease((t - 1.7) / 0.4);
+    this.fres.style.opacity = ease((t - 3) / 0.5);
 
     /* stage: blank -> frames -> final + overlays */
     var blankO = phase === 'scene' ? 1 : 1 - ease((t - T.render[0]) / 0.25);
     this.blank.style.opacity = blankO;
-    this.blankTxt.style.opacity = phase === 'scene' ? ease((t - 0.4) / 0.4) : 0;
     var n = this.frames.length, dt = T.dt;
     var fi = phase === 'render' ? Math.floor((t - T.render[0]) / dt) : (phase === 'scene' ? -1 : n);
     fi = Math.min(fi, n - 1);
@@ -345,12 +324,13 @@
       });
     }
 
-    /* stage tag */
-    var tag = phase === 'scene' ? ['Scene specification', 'var(--ppa-scene)'] :
-      phase === 'render' ? [m.render.mode === 'saved' ? 'Renderer · saved ' + (m.render.engine || '3D') + ' render' :
-        'Renderer · drawing ' + Math.max(1, (f ? f.event : m.render.events)) + ' / ' + m.render.events, 'var(--ppa-scene)'] :
-      phase === 'inverse' ? ['Inverse program · pixels only', 'var(--ppa-pixels)'] : [m.render.mode === 'saved' ? 'Saved render' : 'Image shown to models', 'var(--ppa-positive)'];
-    if (this.renderPane('tag', tag[0])) { this.tag.textContent = tag[0]; this.tag.style.color = tag[1]; }
+    /* big step banner */
+    var STEP = { scene: ['1', 'Compute the answer from the scene'], render: ['2', 'Draw the image'],
+      inverse: ['3', 'Read the answer back from the pixels'], check: ['4', 'Check that the two answers match'] }[phase];
+    if (this.renderPane('now', phase)) {
+      this.now.className = 'ppa-now ' + phase;
+      this.now.innerHTML = '<i>' + STEP[0] + '</i><span>' + STEP[1] + '</span>';
+    }
 
     /* render pane */
     if (phase === 'render') {
@@ -367,16 +347,8 @@
           list += '<li class="is-now"><em>' + m.render.frames[q].line + '</em>' + hl(c.slice(0, nch)) + (typed < 1 ? '<span class="ppa-caret"></span>' : '') + '</li>';
         } else list += '<li><em>' + m.render.frames[q].line + '</em>' + esc(c) + '</li>';
       }
-      var html = m.render.mode === 'saved' ?
-        '<p class="ppa-phase render"><i>2</i>Renderer</p>' +
-        '<p class="ppa-lede">The renderer builds the scene as 3D objects and hands them to ' + esc(m.render.engine || 'a 3D engine') +
-        ', which produces the image. The saved render is shown; the renderer was not run again for this animation.</p>' +
-        '<p class="ppa-label">renderer.py, line · statement</p><ul class="ppa-lines">' + list + '</ul>' :
-        '<p class="ppa-phase render"><i>2</i>Renderer</p>' +
-        '<p class="ppa-lede">The renderer draws the scene with ordinary drawing calls. Each step below is one recorded call; the box marks the pixels it changed.</p>' +
-        '<div class="ppa-count"><strong>' + fr.event + '</strong><span>of ' + m.render.events + ' drawing calls' +
-        (m.render.events > n ? ' · ' + n + ' snapshots shown' : '') + '</span></div>' +
-        '<p class="ppa-label">renderer.py, line · statement</p><ul class="ppa-lines">' + list + '</ul>';
+      var html = '<p class="ppa-label">' + (m.render.mode === 'saved' ? 'Renderer' :
+        'Drawing call ' + fr.event + ' of ' + m.render.events) + '</p><ul class="ppa-lines">' + list + '</ul>';
       if (this.renderPane('render', html)) this.panes.render.innerHTML = html;
     }
 
@@ -387,25 +359,23 @@
       var inFinal = t >= T.fin[0];
       var steps = m.inverse.beats.map(function (bt, j3) {
         var state = inFinal || j3 < active ? 'is-done' : j3 === active ? 'is-now' : '';
-        var inner = '<b>' + esc(bt.title) + '</b>' + (state === 'is-done' ? '' : '<code>' + esc(bt.fn) + '()</code>');
+        var inner = '<b>' + esc(bt.title) + '</b>';
         if (state === 'is-now') inner += '<pre class="ppa-code">' + hl(bt.code) + '</pre><span class="ppa-note">' + esc(bt.note) + '</span>';
         return '<li class="' + state + '"><i>' + (j3 + 1) + '</i><div>' + inner + '</div></li>';
       });
       var F = m.inverse.final;
       var fstate = inFinal ? 'is-now' : '';
-      var finner = '<b>' + esc(F.text || 'Decide') + '</b>' + (inFinal ? '<code>' + esc(F.fn || 'decision_from_image') + '()</code>' : '');
+      var finner = '<b>' + esc(F.text || 'Decide') + '</b>';
       if (inFinal) {
         finner += '<pre class="ppa-code">' + hl(F.code) + '</pre>';
         if (F.values.length) finner += '<div class="ppa-vals">' + F.values.map(function (v) {
           return '<div>' + esc(v.label) + ' = <span>' + esc(v.value) + '</span></div>';
         }).join('') + '</div>';
-        var showAns = t >= T.fin[0] + 1.1;
-        finner += '<div class="ppa-result" style="margin-top:8px;opacity:' + (showAns ? 1 : 0) + '">Inverse answer <span class="ppa-chip pixels">' + esc(m.inverse.answer) + '</span></div>';
+        var showAns = t >= T.fin[0] + 2;
+        finner += '<div class="ppa-result" style="margin-top:8px;opacity:' + (showAns ? 1 : 0) + '">Answer <span class="ppa-chip pixels">' + esc(m.inverse.answer) + '</span></div>';
       }
       steps.push('<li class="' + fstate + '"><i>' + (k + 1) + '</i><div>' + finner + '</div></li>');
-      var ihtml = '<p class="ppa-phase inverse"><i>3</i>Inverse program</p>' +
-        '<p class="ppa-lede">A separate program sees only the finished image. Each step shows a value it actually computed.</p>' +
-        '<ol class="ppa-steps">' + steps.join('') + '</ol>';
+      var ihtml = '<ol class="ppa-steps">' + steps.join('') + '</ol>';
       if (this.renderPane('inverse', ihtml)) this.panes.inverse.innerHTML = ihtml;
     }
 

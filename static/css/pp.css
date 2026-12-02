@@ -407,3 +407,4 @@ main h4 { margin: 1.25rem 0 .4rem; }
 .card-more { color: var(--muted); }
 .takeaways, .takeaways li { max-width: none; }
 .tldr { border-left: 1px solid #d5cfc1; font-style: italic; }
+.takeaways a, .card-more { text-decoration: underline; text-underline-offset: 2px; }

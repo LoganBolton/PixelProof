@@ -365,8 +365,8 @@
         var c = m.render.frames[q].code;
         if (q === cur) {
           var nch = Math.round(c.length * typed);
-          list += '<li class="is-now"><em>' + m.render.frames[q].line + '</em>' + hl(c.slice(0, nch)) + (typed < 1 ? '<span class="ppa-caret"></span>' : '') + '</li>';
-        } else list += '<li><em>' + m.render.frames[q].line + '</em>' + esc(c) + '</li>';
+          list += '<li class="is-now">' + hl(c.slice(0, nch)) + (typed < 1 ? '<span class="ppa-caret"></span>' : '') + '</li>';
+        } else list += '<li>' + esc(c) + '</li>';
       }
       var html = '<p class="ppa-label">' + (m.render.mode === 'saved' ? 'Renderer' :
         'Drawing call ' + fr.event + ' of ' + m.render.events) + '</p><ul class="ppa-lines">' + list + '</ul>';

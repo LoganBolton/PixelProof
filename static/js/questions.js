@@ -198,13 +198,31 @@
     title.className = "card-title";
     title.textContent = (preview && EXAMPLES.get(world.id)) || world.title;
     button.append(image, title);
-    if (preview) {
-      const reveal = document.createElement("span");
-      reveal.className = "card-reveal";
-      reveal.textContent = "Click to reveal answer";
-      button.append(reveal);
-    }
     button.addEventListener("click", () => openWorld(world));
+    if (preview) {
+      // Homepage cards: reveal the answer in place; "More details" opens the full pop-up.
+      const reveal = document.createElement("button");
+      reveal.type = "button";
+      reveal.className = "card-reveal";
+      reveal.textContent = "Click to show answer";
+      reveal.addEventListener("click", async () => {
+        if (reveal.dataset.shown) return;
+        try {
+          const detail = await fetchDetail(world);
+          reveal.dataset.shown = "true";
+          reveal.textContent = `Answer: ${detail.samples[0].answer}`;
+        } catch {
+          reveal.textContent = "Couldn’t load";
+        }
+      });
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "card-more";
+      more.textContent = "More details";
+      more.addEventListener("click", () => openWorld(world));
+      item.append(button, reveal, more);
+      return item;
+    }
     const details = document.createElement("details");
     details.className = "card-details";
     const summary = document.createElement("summary");

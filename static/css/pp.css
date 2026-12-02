@@ -399,3 +399,4 @@ main h4 { margin: 1.25rem 0 .4rem; }
 .homepage .catch-figure figcaption { text-align: center; }
 .head h1 span { color: var(--ink); }
 .takeaways a { color: var(--muted); font-size: .9rem; }
+.gain { color: #12704b; font-weight: 600; }

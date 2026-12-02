@@ -116,7 +116,8 @@
         [...$("option-buttons").children].forEach((b) =>
           b.setAttribute("aria-pressed", String(b === button)),
         );
-        updateChoiceStatus();
+        // Picking an option reveals the answer straight away.
+        $("reveal-answer").click();
       });
       $("option-buttons").append(button);
     });

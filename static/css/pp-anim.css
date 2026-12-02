@@ -212,3 +212,5 @@ body .ppa.ppa .ppa-loading { padding: 40px; text-align: center; color: var(--ppa
 /* host resets */
 body .ppa.ppa p, body .ppa.ppa h3, body .ppa.ppa pre, body .ppa.ppa ul, body .ppa.ppa ol { letter-spacing: normal; }
 body .ppa.ppa h3 { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+body .ppa.ppa .ppa-time, body .ppa.ppa .ppa-speed { display: none; }

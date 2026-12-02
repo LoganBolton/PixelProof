@@ -159,6 +159,49 @@
   </ol>
 </div></section>
 
+<section id="variations"><div class="wrap wide">
+  <h2>One question, many variations</h2>
+  <p class="var-key">Each question is a program, so it can generate unlimited new images. The same forward and inverse programs work on every one.</p>
+  <div class="var" id="var">
+    <div class="var-pick" role="group" aria-label="Choose a variation">
+      <button type="button" aria-pressed="true" data-i="0"><img src="static/questions/profile-guitar-string-count/sample-1.png" alt="">1</button>
+      <button type="button" aria-pressed="false" data-i="1"><img src="static/questions/profile-guitar-string-count/sample-2.png" alt="">2</button>
+      <button type="button" aria-pressed="false" data-i="2"><img src="static/questions/profile-guitar-string-count/sample-3.png" alt="">3</button>
+    </div>
+    <p class="var-q"><em>Question: How many strings does the guitar have?</em></p>
+    <div class="var-cols">
+      <div class="var-col fwd">
+        <h3>Forward program</h3>
+        <p>Reads the answer from the scene.</p>
+        <pre>string_count: <b id="var-scene">6</b></pre>
+        <p class="var-ans">Answer <strong id="var-fwd">6</strong></p>
+      </div>
+      <div class="var-col img">
+        <h3>Rendered image</h3>
+        <img id="var-img" src="static/questions/profile-guitar-string-count/sample-1.png" alt="Rendered guitar for the selected variation">
+      </div>
+      <div class="var-col inv">
+        <h3>Inverse program</h3>
+        <p>Sees only the image. Counts the dark lines crossing the bridge.</p>
+        <p class="var-ans">Answer <strong id="var-inv">6</strong></p>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var answers = ["6", "7", "8"], root = document.getElementById("var");
+    root.querySelectorAll(".var-pick button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = +b.dataset.i;
+        root.querySelectorAll(".var-pick button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        document.getElementById("var-img").src = "static/questions/profile-guitar-string-count/sample-" + (i + 1) + ".png";
+        ["var-scene", "var-fwd", "var-inv"].forEach(function (id) { document.getElementById(id).textContent = answers[i]; });
+      });
+    });
+  })();
+  </script>
+</div></section>
+
 <section id="animation"><div class="wrap wide">
   <h2>Watch one question get verified</h2>
 </div>

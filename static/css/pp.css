@@ -408,3 +408,26 @@ main h4 { margin: 1.25rem 0 .4rem; }
 .takeaways, .takeaways li { max-width: none; }
 .tldr { border-left: 1px solid #d5cfc1; font-style: italic; }
 .takeaways a, .card-more { text-decoration: underline; text-underline-offset: 2px; }
+
+/* one question, many variations */
+.var-key { max-width: none; background: #fff; border: 1px solid #d5cfc1; border-radius: 6px; padding: .8rem 1.1rem; font-weight: 500; }
+.var { background: #fff; border: 1px solid #d5cfc1; border-radius: 8px; padding: 1.2rem; margin-top: 1rem; box-shadow: 0 2px 8px rgba(40, 35, 20, .06); }
+.var-pick { display: flex; gap: .5rem; justify-content: flex-end; }
+.var-pick button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: .4rem; padding: .25rem .6rem .25rem .25rem; border: 1px solid var(--line); border-radius: 6px; font-size: .85rem; font-weight: 600; color: var(--muted); }
+.var-pick button img { width: 34px; height: 34px; object-fit: contain; border-radius: 3px; }
+.var-pick button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); background: var(--wash); }
+.var-pick button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.var-q { color: var(--muted); margin: .2rem 0 1rem; }
+.var-cols { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 1.2rem; align-items: start; }
+.var-col h3 { font-size: 1rem; padding-bottom: .4rem; margin-bottom: .6rem; border-bottom: 2px solid var(--rule); }
+.var-col.fwd h3 { color: #b65b25; border-color: #b65b25; }
+.var-col.inv h3 { color: #285bd4; border-color: #285bd4; }
+.var-col.img h3 { text-align: center; }
+.var-col p { font-size: .92rem; color: var(--muted); margin: 0 0 .7rem; }
+.var-col pre { margin: 0 0 .9rem; padding: .6rem .8rem; background: #fff4e9; border-radius: 4px; font-size: .85rem; }
+.var-col img { width: 100%; aspect-ratio: 1; object-fit: contain; border: 1px solid var(--rule); border-radius: 4px; }
+.var-col .var-ans { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--rule); padding-top: .6rem; margin: 0; }
+.var-ans strong { font-size: 2rem; line-height: 1; }
+.var-col.fwd .var-ans strong { color: #b65b25; }
+.var-col.inv .var-ans strong { color: #285bd4; }
+@media (max-width: 760px) { .var-cols { grid-template-columns: 1fr; } }

@@ -638,3 +638,5 @@ main h4 { margin: 1.25rem 0 .4rem; }
 .filter-bar:not(.anim-filters) { grid-template-columns: 1fr 1fr 1fr 2fr; }
 .filter-bar:not(.anim-filters) .search-field { order: 9; }
 @media (max-width: 760px) { .filter-bar:not(.anim-filters) { grid-template-columns: 1fr 1fr; } }
+.gv-alt .gv-view svg { position: static; display: block; width: 100%; height: auto; }
+.gv-scene .hot { font-weight: 400; color: var(--scene); }

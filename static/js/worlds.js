@@ -77,6 +77,7 @@
     },
     "profile-band-checkpoint-count": {
       question: "How many black markers are inside the blue band?", size: [1100, 650],
+      crop: [42, 0, 1018, 650],  /* trim the empty margins left and right of the plot outline */
       scene: function () {
         return ["trace_values", "lower_values", "upper_values"].map(function (f, i) {
           return "<div" + (i ? "" : ' class="hot"') + "><dt>" + f + "</dt><dd>6 numbers</dd></div>";
@@ -154,7 +155,7 @@
       '<div class="gv-col gv-fwd"><h3 class="gv-scene-title">Scene</h3><dl class="gv-scene"></dl><i class="gv-vline gv-vshort" aria-hidden="true"></i>' +
       '<h3>Forward program</h3><pre class="gv-code">' + esc(code(entry.forwardExcerpt.text)) + '</pre><i class="gv-vline" aria-hidden="true"></i></div>' +
       '<div class="gv-arrow gv-r1"><span>Renderer</span></div>' +
-      '<div class="gv-col gv-img"><h3>Rendered image</h3><div class="gv-view"><img alt="Rendered image for the selected variation"><svg viewBox="0 0 ' + W.size.join(" ") + '" aria-hidden="true"></svg></div></div>' +
+      '<div class="gv-col gv-img"><h3>Rendered image</h3><div class="gv-view"><svg viewBox="' + (W.crop || [0, 0].concat(W.size)).join(" ") + '" role="img" aria-label="Rendered image for the selected variation"></svg></div></div>' +
       '<div class="gv-arrow gv-r2"><span>Pixels only</span></div>' +
       '<div class="gv-col gv-inv"><h3>Inverse program</h3><div class="gv-meas"></div><i class="gv-vline" aria-hidden="true"></i></div>' +
       '<div class="gv-ans gv-a1"><span>Forward answer</span><strong data-gv="count"></strong></div><div class="gv-arrow gv-r3" aria-hidden="true"></div>' +
@@ -165,8 +166,7 @@
       panel.querySelectorAll(".gv-pick button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.i === i)); });
       panel.querySelectorAll("[data-gv=count]").forEach(function (n) { n.textContent = m.answer; });
       panel.querySelector(".gv-scene").innerHTML = W.scene(m);
-      panel.querySelector(".gv-view img").src = m.image;
-      panel.querySelector(".gv-view svg").innerHTML = W.overlay(m);
+      panel.querySelector(".gv-view svg").innerHTML = img(m.image, W.size[0], W.size[1]) + W.overlay(m);
       var box = panel.querySelector(".gv-meas");
       (ready[i] || (ready[i] = loadImage(m.image))).then(function (image) {
         if (panel.querySelector('.gv-pick button[aria-pressed="true"]').dataset.i !== String(i)) return;

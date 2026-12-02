@@ -60,14 +60,14 @@
     this.build();
     this.fit();
     /* Until it first plays, show a poster state (scene and forward answer) instead of a blank stage. */
-    this.renderAt(this.T.scene[0] + 4);
+    this.renderAt(this.T.scene[1] - 1.4);
     this.fresh = true;
   }
 
   /* Give the side panel the height of its tallest state, so nothing is clipped and nothing jumps. */
   Player.prototype.fit = function () {
     var T = this.T, side = this.panes.scene.parentNode, need = 0, self = this;
-    var probes = [T.scene[0] + 4, T.render[0] + (T.render[1] - T.render[0]) * 0.9, T.fin[0] + 2, T.check[0] + 1];
+    var probes = [ T.render[0] + (T.render[1] - T.render[0]) * 0.9, T.fin[0] + 2, T.check[0] + 1];
     T.beats.forEach(function (b) { probes.push(b[0] + 1); });
     side.style.minHeight = '';
     probes.forEach(function (t) {
@@ -83,10 +83,10 @@
 
   Player.prototype.plan = function () {
     var m = this.m, n = m.render.frames.length, k = m.inverse.beats.length;
-    var dt = clamp(11 / n, 0.18, 1.1);
+    var dt = clamp(7 / n, 0.12, 0.7);
     var T = {};
-    T.scene = [0, 6];
-    T.render = [T.scene[1], T.scene[1] + n * dt + 2];
+    T.scene = [0, 7.5];
+    T.render = [T.scene[1], T.scene[1] + n * dt + 1.2];
     T.dt = dt;
     var inv0 = T.render[1], scan = 1.5, beat = 4.5, fin = 5.0;
     T.inverse = [inv0, inv0 + scan + k * beat + fin];
@@ -108,7 +108,7 @@
 
     var head = el('div', 'ppa-head');
     var tr = el('div', 'ppa-titlerow');
-    tr.appendChild(el('h3', 'ppa-title', esc(m.headline || m.title)));
+    tr.appendChild(el('h3', 'ppa-title', '<em>Question: ' + esc(m.headline || m.title) + '</em>'));
     head.appendChild(tr);
     if (m.hold_back) head.appendChild(el('p', 'ppa-hold', '<b>Held back from the showcase.</b> ' + esc(m.hold_back)));
     r.appendChild(head);
@@ -158,6 +158,18 @@
       var pane = el('div', 'ppa-pane'); pane.style.opacity = 0; side.appendChild(pane); self.panes[p] = pane;
     });
     body.appendChild(side);
+    this.side = side;
+    /* Scene phase: a full-width flow (scene -> forward program -> answer) that then slides away to the side column. */
+    this.flow = el('div', 'ppa-flow',
+      '<div class="ppa-flow-in">' +
+      '<div class="ppa-fcard"><p class="ppa-flabel">Agent outputs a scene</p><pre class="ppa-code scene">' + esc(m.scene) + '</pre></div>' +
+      '<span class="ppa-farrow" aria-hidden="true"></span>' +
+      '<div class="ppa-fcard"><p class="ppa-flabel">Forward program</p><pre class="ppa-code fwd">' + hl(m.forward.code) + '</pre></div>' +
+      '<span class="ppa-farrow" aria-hidden="true"></span>' +
+      '<div class="ppa-fcard is-answer"><p class="ppa-flabel">Correct answer</p><strong>' + esc(m.forward.answer) + '</strong></div>' +
+      '</div>');
+    this.flowParts = Array.prototype.slice.call(this.flow.firstChild.children);
+    body.appendChild(this.flow);
     r.appendChild(body);
     this.fillStatic();
 
@@ -246,11 +258,6 @@
 
   Player.prototype.fillStatic = function () {
     var m = this.m;
-    this.panes.scene.innerHTML =
-      '<p class="ppa-label">Scene</p><pre class="ppa-code scene">' + esc(m.scene) + '</pre>' +
-      '<p class="ppa-label">Forward program</p><pre class="ppa-code fwd">' + hl(m.forward.code) + '</pre>' +
-      '<div class="ppa-result" data-k="fres">Answer <span class="ppa-chip scene">' + esc(m.forward.answer) + '</span></div>';
-    this.fres = this.panes.scene.querySelector('[data-k=fres]');
     this.panes.check.innerHTML =
       '<div class="ppa-verdict"><div class="fw"><small>Forward</small><strong>' + esc(m.forward.answer) + '</strong></div>' +
       '<span class="eq">=</span><div class="iv"><small>Inverse</small><strong>' + esc(m.inverse.answer) + '</strong></div>' + CHECK_SVG + '</div>';
@@ -276,7 +283,21 @@
       self.panes[p].style.visibility = o > 0 ? 'visible' : 'hidden';
       self.panes[p].style.transform = 'translateY(' + ((1 - o) * 6).toFixed(2) + 'px)';
     });
-    this.fres.style.opacity = ease((t - 3) / 0.5);
+    /* scene flow: cards appear in turn, fade, then the panel slides over to become the side column */
+    var S = T.scene[1], fl = this.flow;
+    if (phase === 'scene') {
+      var out = 1 - ease((t - (S - 1.05)) / 0.35);
+      var at = [0.2, S * 0.3, S * 0.3 + 0.25, S * 0.56, S * 0.56 + 0.25];
+      this.flowParts.forEach(function (d, i) {
+        var o = ease((t - at[i]) / 0.5);
+        d.style.opacity = o * out;
+        d.style.transform = 'translateY(' + ((1 - o) * 10).toFixed(2) + 'px)';
+      });
+      var sl = ease((t - (S - 0.65)) / 0.65);
+      fl.style.visibility = 'visible';
+      fl.style.left = (this.side.offsetLeft * sl).toFixed(1) + 'px';
+      fl.style.top = (this.side.offsetTop * sl).toFixed(1) + 'px';
+    } else fl.style.visibility = 'hidden';
 
     /* stage: blank -> frames -> final + overlays */
     var blankO = phase === 'scene' ? 1 : 1 - ease((t - T.render[0]) / 0.25);

@@ -158,8 +158,11 @@ td.delta-negative { color: var(--no); font-weight: 600; }
 .tldr { font-size: 1.2rem; margin: 0 0 .8rem; }
 .steps { padding-left: 1.3rem; }
 .steps li { margin-bottom: .35rem; }
-.card-reveal { font-size: .85rem; color: var(--accent); }
-.world-card:hover .card-reveal { text-decoration: underline; }
+.card-reveal { align-self: flex-start; margin-top: auto; padding: .4rem .9rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: .85rem; font-weight: 500; }
+.world-card:hover .card-reveal { background: var(--accent); }
+.homepage .world-item { background: #fff; border: 1px solid #cfc9bb; border-radius: 8px; padding: .9rem; gap: .7rem; box-shadow: 0 2px 8px rgba(40, 35, 20, .06); }
+.homepage .world-card { flex: 1; gap: .6rem; }
+.homepage .world-card img { border: 0; margin: 0; }
 .links span { border-color: var(--rule); color: var(--muted); }
 .hero-note { text-align: center; color: var(--muted); font-size: .85rem; margin: .8rem auto 0; }
 .homepage main > section { border-top: 1px solid var(--rule); }

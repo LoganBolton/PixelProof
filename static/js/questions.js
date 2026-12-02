@@ -8,11 +8,11 @@
     ["profile-guitar-string-count", "How many strings does the guitar have?"],
     [
       "profile-cable-winding-terminal",
-      "Which cable makes exactly one clockwise turn around the hub?",
+      "Starting from the square, which color makes exactly one clockwise turn?",
     ],
     [
       "feedback-breach-relevel-depth",
-      "If the red column is removed, how deep is the water above the arrow?",
+      "If the red column is removed, what is the water level above the arrow?",
     ],
   ]);
   const BATCH_SIZE = preview ? EXAMPLES.size : 48;

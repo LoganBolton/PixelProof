@@ -406,3 +406,4 @@ main h4 { margin: 1.25rem 0 .4rem; }
 .tldr strong { color: var(--title); }
 .card-more { color: var(--muted); }
 .takeaways, .takeaways li { max-width: none; }
+.tldr { border-left: 1px solid #d5cfc1; font-style: italic; }

@@ -82,8 +82,13 @@
   Player.prototype.url = function (f) { return this.base + f; };
 
   Player.prototype.plan = function () {
-    var m = this.m, n = m.render.frames.length, k = m.inverse.beats.length;
-    var dt = clamp(7 / n, 0.12, 0.7);
+    var m = this.m, k = m.inverse.beats.length;
+    /* Consecutive drawing calls made by the same source line are shown together as one step. */
+    var fr = m.render.frames, steps = [];
+    for (var s = 0; s < fr.length; s++) if (s + 1 >= fr.length || fr[s + 1].line !== fr[s].line) steps.push(s);
+    this.steps = steps;
+    var n = steps.length;
+    var dt = clamp(7 / n, 0.12, 1.2);
     var T = {};
     T.scene = [0, 7.5];
     T.render = [T.scene[1], T.scene[1] + n * dt + 1.2];
@@ -302,22 +307,23 @@
     /* stage: blank -> frames -> final + overlays */
     var blankO = phase === 'scene' ? 1 : 1 - ease((t - T.render[0]) / 0.25);
     this.blank.style.opacity = blankO;
-    var n = this.frames.length, dt = T.dt;
+    var steps = this.steps, n = steps.length, nf = this.frames.length, dt = T.dt;
     var fi = phase === 'render' ? Math.floor((t - T.render[0]) / dt) : (phase === 'scene' ? -1 : n);
     fi = Math.min(fi, n - 1);
-    for (var i = 0; i < n; i++) {
+    var endPrev = fi > 0 ? steps[fi - 1] : -1, endCur = fi >= 0 ? steps[fi] : -1;
+    for (var i = 0; i < nf; i++) {
       var o = 0;
       if (phase === 'render') {
-        if (i < fi) o = 1;
-        else if (i === fi) o = ease((t - T.render[0] - i * dt) / Math.min(0.14, dt * 0.8));
+        if (i <= endPrev) o = 1;
+        else if (i <= endCur) o = ease((t - T.render[0] - fi * dt) / Math.min(0.3, dt * 0.8));
       }
       this.frames[i].style.opacity = o;
     }
     this.final.style.opacity = (phase === 'inverse' || phase === 'check') ? 1 : 0;
 
     /* changed-region box */
-    var f = fi >= 0 && fi < n && phase === 'render' ? m.render.frames[fi] : null;
-    if (f && f.box) {
+    var f = fi >= 0 && fi < n && phase === 'render' ? m.render.frames[endCur] : null;
+    if (f && f.box && endCur - endPrev === 1) {
       var since = t - T.render[0] - fi * dt, life = Math.max(0.42, dt * 1.6);
       var bo = since < life ? 1 - ease((since - life * 0.45) / (life * 0.55)) : 0;
       this.box.style.left = (f.box[0] * 100) + '%'; this.box.style.top = (f.box[1] * 100) + '%';
@@ -356,20 +362,20 @@
     /* render pane */
     if (phase === 'render') {
       var cur = Math.max(0, fi);
-      var fr = m.render.frames[cur];
+      var fr = m.render.frames[steps[cur]];
+      var first = m.render.frames[(cur > 0 ? steps[cur - 1] : -1) + 1];
       var since2 = t - T.render[0] - cur * dt;
       var typed = clamp(since2 / Math.min(0.32, dt * 0.85), 0, 1);
       var list = '';
-      var from = Math.max(0, cur - 4);
-      for (var q = from; q <= cur; q++) {
-        var c = m.render.frames[q].code;
+      for (var q = Math.max(0, cur - 4); q <= cur; q++) {
+        var c = m.render.frames[steps[q]].code;
         if (q === cur) {
           var nch = Math.round(c.length * typed);
           list += '<li class="is-now">' + hl(c.slice(0, nch)) + (typed < 1 ? '<span class="ppa-caret"></span>' : '') + '</li>';
         } else list += '<li>' + esc(c) + '</li>';
       }
       var html = '<p class="ppa-label">' + (m.render.mode === 'saved' ? 'Renderer' :
-        'Drawing call ' + fr.event + ' of ' + m.render.events) + '</p><ul class="ppa-lines">' + list + '</ul>';
+        (first.event === fr.event ? 'Drawing call ' + fr.event : 'Drawing calls ' + first.event + '–' + fr.event) + ' of ' + m.render.events) + '</p><ul class="ppa-lines">' + list + '</ul>';
       if (this.renderPane('render', html)) this.panes.render.innerHTML = html;
     }
 

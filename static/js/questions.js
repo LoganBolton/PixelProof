@@ -27,7 +27,7 @@
       "How many black points are inside the blue band?",
     ],
   ]);
-  const BATCH_SIZE = preview ? EXAMPLES.size : 48;
+  const BATCH_SIZE = preview ? 12 : 48;
   const CACHE_SIZE = 32;
   const cache = new Map();
   const state = {
@@ -190,7 +190,7 @@
     }
   }
 
-  function worldCard(world) {
+  function worldCard(world, example = false) {
     const item = document.createElement("div");
     item.className = "world-item";
     const button = document.createElement("button");
@@ -208,10 +208,10 @@
     image.decoding = "async";
     const title = document.createElement("span");
     title.className = "card-title";
-    title.textContent = (preview && EXAMPLES.get(world.id)) || world.title;
+    title.textContent = (example && EXAMPLES.get(world.id)) || world.title;
     button.append(image, title);
     button.addEventListener("click", () => openWorld(world));
-    if (preview) {
+    if (example) {
       // Homepage cards: reveal the answer in place; "More details" opens the full pop-up.
       const reveal = document.createElement("button");
       reveal.type = "button";
@@ -274,10 +274,6 @@
         (!generator || world.generator === generator) &&
         (!query || world.searchText.includes(query)),
     );
-    if (preview)
-      state.filtered = [...EXAMPLES.keys()]
-        .map((id) => state.worlds.find((world) => world.id === id))
-        .filter(Boolean);
     $("filter-count").textContent =
       `${number(state.filtered.length)} of ${number(state.worlds.length)}`;
     $("no-results").hidden = state.filtered.length > 0;
@@ -353,6 +349,13 @@
           .map((m) => [m, m]),
       );
       $("explorer").hidden = false;
+      if ($("example-grid"))
+        $("example-grid").replaceChildren(
+          ...[...EXAMPLES.keys()]
+            .map((id) => state.worlds.find((world) => world.id === id))
+            .filter(Boolean)
+            .map((world) => worldCard(world, true)),
+        );
       applyFilters();
       readHash();
     } catch (error) {

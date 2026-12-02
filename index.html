@@ -145,7 +145,7 @@
     <div id="no-results" class="empty-state" hidden><p>No matching worlds.</p></div>
     <div id="world-grid" class="world-grid" role="group" aria-label="Select a question world"></div>
     <div id="gallery-sentinel" class="gallery-sentinel"><p id="gallery-progress" aria-live="polite"></p><button id="load-more" type="button">Load more</button></div>
-    <p style="margin:1.75rem 0 0"><a href="questions.html">Explore full dataset →</a></p>
+    <p style="margin:1.75rem 0 0"><a class="more-link" href="questions.html">Explore full dataset →</a></p>
   </div>
 </div></section>
 
@@ -158,7 +158,7 @@
   </ol>
 </div>
 <div class="wrap wide">
-  <figure class="catch-figure"><div class="catch-layout"><div class="catch-panel catch-before"><p class="catch-question">“How many separate raised black keys are visible above the seven white keys?”</p><ol class="catch-steps"><li><img src="static/images/method/piano_buggy_image.png" alt="Rendered piano image with five black keys" loading="lazy"><span>Rendered image</span></li><li><img src="static/images/method/piano_buggy_step1_keep.png" alt="Black pixels kept by the inverse program" loading="lazy"><span><b>1</b>Keep black pixels</span></li><li><img src="static/images/method/piano_buggy_step2_blobs.png" alt="Five connected regions, each in its own color" loading="lazy"><span><b>2</b>Group connected regions</span></li><li><img src="static/images/method/piano_buggy_step3_count.png" alt="Five regions numbered one to five" loading="lazy"><span><b>3</b>Count separate keys</span></li></ol><p class="catch-verdict is-fail"><span>Forward <strong>4</strong></span><span class="catch-sign" aria-label="does not equal">≠</span><span>Inverse <strong>5</strong></span><em>Self-check fails</em></p></div><p class="catch-arrow"><span>Agent repairs the renderer</span></p><div class="catch-panel catch-after"><div class="catch-fixed"><img src="static/images/method/piano_fixed_image.png" alt="Repaired piano image with four black keys" loading="lazy"><span>Repaired image</span></div><p class="catch-verdict is-pass"><span>Forward <strong>4</strong></span><span class="catch-sign" aria-label="equals">=</span><span>Inverse <strong>4</strong></span><em>Checks pass</em></p></div></div><figcaption>The forward program says 4 black keys, but the image shows 5. The mismatch exposes a bug in the drawing code, and the agent fixes it.</figcaption></figure>
+  <figure class="catch-figure"><div class="catch-layout"><div class="catch-panel catch-before"><p class="catch-question">“How many separate raised black keys are visible above the seven white keys?”</p><ol class="catch-steps"><li><img src="static/images/method/piano_buggy_image.png" alt="Rendered piano image with five black keys" loading="lazy"><span>Rendered image</span></li><li><img src="static/images/method/piano_buggy_step1_keep.png" alt="Black pixels kept by the inverse program" loading="lazy"><span><b>1</b>Keep black pixels</span></li><li><img src="static/images/method/piano_buggy_step2_blobs.png" alt="Five connected regions, each in its own color" loading="lazy"><span><b>2</b>Group connected regions</span></li><li><img src="static/images/method/piano_buggy_step3_count.png" alt="Five regions numbered one to five" loading="lazy"><span><b>3</b>Count separate keys</span></li></ol><p class="catch-verdict is-fail"><span>Forward <strong>4</strong></span><span class="catch-sign" aria-label="does not equal">≠</span><span>Inverse <strong>5</strong></span><em>Self-check fails</em></p></div><p class="catch-arrow"><span>Agent repairs the renderer</span></p><div class="catch-panel catch-after"><div class="catch-fixed"><img src="static/images/method/piano_fixed_image.png" alt="Repaired piano image with four black keys" loading="lazy"><span>Repaired image</span></div><p class="catch-verdict is-pass"><span>Forward <strong>4</strong></span><span class="catch-sign" aria-label="equals">=</span><span>Inverse <strong>4</strong></span><em>Checks pass</em></p></div></div><figcaption>The coding agent (Sol) had a bug in its original drawing code, but the inverse check caught it.</figcaption></figure>
 </div></section>
 
 <section id="method"><div class="wrap wide">
@@ -177,7 +177,7 @@
 </div>
 <div class="wrap wide">
   <div class="ppa" data-src="static/animations/002/manifest.json"></div>
-  <p style="margin:1.25rem 0 0"><a href="animations.html">See more animated examples →</a></p>
+  <p style="margin:1.25rem 0 0"><a class="more-link" href="animations.html">See more animated examples →</a></p>
 </div></section>
 
 <section id="beyond"><div class="wrap wide">

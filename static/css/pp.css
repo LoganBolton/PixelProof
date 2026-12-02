@@ -161,6 +161,8 @@ td.delta-negative { color: var(--no); font-weight: 600; }
 .takeaways li { margin-bottom: .7rem; }
 .homepage .catch-figure { margin-top: 1.5rem; }
 .homepage .catch-panel { background: #fff; }
+.more-link { display: inline-block; padding: .45rem 1rem; background: #fff; border: 1px solid #d5cfc1; border-radius: 4px; font-size: .9rem; font-weight: 500; color: var(--ink); }
+.more-link:hover { border-color: #a9a292; text-decoration: none; }
 .tldr { font-size: 1.2rem; margin: 0 0 .8rem; }
 .steps { padding-left: 1.3rem; }
 .steps li { margin-bottom: .35rem; }

@@ -88,9 +88,9 @@
     for (var s = 0; s < fr.length; s++) if (s + 1 >= fr.length || fr[s + 1].line !== fr[s].line) steps.push(s);
     this.steps = steps;
     var n = steps.length;
-    var dt = clamp(7 / n, 0.12, 1.2);
+    var dt = clamp(9 / n, 0.2, 2.4);
     var T = {};
-    T.scene = [0, 7.5];
+    T.scene = [0, 11];
     T.render = [T.scene[1], T.scene[1] + n * dt + 1.2];
     T.dt = dt;
     var inv0 = T.render[1], scan = 1.5, beat = 4.5, fin = 5.0;
@@ -152,7 +152,7 @@
     this.box = el('div', 'ppa-box'); this.box.style.opacity = 0; st.appendChild(this.box);
     this.scan = el('div', 'ppa-scan'); this.scan.style.opacity = 0; st.appendChild(this.scan);
     this.blank = el('div', 'ppa-layer');
-    this.blank.style.background = 'repeating-linear-gradient(135deg, #fbfbfc 0 10px, #f3f4f7 10px 20px)';
+    this.blank.style.background = '#fff';
     st.appendChild(this.blank);
     sw.appendChild(st);
     body.appendChild(sw);
@@ -292,7 +292,7 @@
     var S = T.scene[1], fl = this.flow;
     if (phase === 'scene') {
       var out = 1 - ease((t - (S - 1.05)) / 0.35);
-      var at = [0.2, S * 0.3, S * 0.3 + 0.25, S * 0.56, S * 0.56 + 0.25];
+      var at = [0.2, 2.2, 2.45, 4.4, 4.65];
       this.flowParts.forEach(function (d, i) {
         var o = ease((t - at[i]) / 0.5);
         d.style.opacity = o * out;
@@ -365,7 +365,7 @@
       var fr = m.render.frames[steps[cur]];
       var first = m.render.frames[(cur > 0 ? steps[cur - 1] : -1) + 1];
       var since2 = t - T.render[0] - cur * dt;
-      var typed = clamp(since2 / Math.min(0.32, dt * 0.85), 0, 1);
+      var typed = clamp(since2 / Math.min(1.4, dt * 0.6), 0, 1);
       var list = '';
       for (var q = Math.max(0, cur - 4); q <= cur; q++) {
         var c = m.render.frames[steps[q]].code;
@@ -388,6 +388,7 @@
         var state = inFinal || j3 < active ? 'is-done' : j3 === active ? 'is-now' : '';
         var inner = '<b>' + esc(bt.title) + '</b>';
         if (state === 'is-now') inner += '<pre class="ppa-code">' + hl(bt.code) + '</pre><span class="ppa-note">' + esc(bt.note) + '</span>';
+        if (!state) return '';  /* a step appears only once it starts executing */
         return '<li class="' + state + '"><i>' + (j3 + 1) + '</i><div>' + inner + '</div></li>';
       });
       var F = m.inverse.final;
@@ -401,7 +402,7 @@
         var showAns = t >= T.fin[0] + 2;
         finner += '<div class="ppa-result" style="margin-top:8px;opacity:' + (showAns ? 1 : 0) + '">Answer <span class="ppa-chip pixels">' + esc(m.inverse.answer) + '</span></div>';
       }
-      steps.push('<li class="' + fstate + '"><i>' + (k + 1) + '</i><div>' + finner + '</div></li>');
+      if (inFinal) steps.push('<li class="' + fstate + '"><i>' + (k + 1) + '</i><div>' + finner + '</div></li>');
       var ihtml = '<ol class="ppa-steps">' + steps.join('') + '</ol>';
       if (this.renderPane('inverse', ihtml)) this.panes.inverse.innerHTML = ihtml;
     }

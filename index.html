@@ -170,11 +170,7 @@
     >
       <div class="lab-heading">
         <div>
-          <span class="lab-kicker">FORWARD AND INVERSE PROGRAMS</span>
           <h3 id="verification-map-title">How many strings are visible?</h3>
-          <p>
-            The forward program reads the specified string count. The inverse program counts strings in the image.
-          </p>
         </div>
         <div
           class="map-instances"
@@ -224,7 +220,7 @@
           />
         </svg>
         <div class="lab-source answer-panel answer-panel-forward">
-          <header class="arm-title forward-title"><span>Forward program</span><h4>Scene → answer</h4></header><p class="arm-input-label">READ THE SCENE SPECIFICATION</p>
+          <header class="arm-title forward-title"><span>Forward program</span></header>
           <div class="lab-json">
 
             <p>
@@ -232,26 +228,16 @@
             </p>
             <p><span>string_span:</span> <b id="method-span">36</b></p>
             <p><span>offset_x:</span> <b id="method-offset">−23</b></p>
-            <p class="json-secondary">…and other scene properties</p>
-
-          </div>
-          <div class="lab-branch"><span>↓ compute the decision</span></div>
+            </div>
           <div class="lab-forward">
-            <h4>The count is specified directly</h4>
             <code>return scene["string_count"]</code>
-            <p>For this question, the forward computation is a single lookup.</p>
             <div class="lab-output">
               <span>Forward answer</span><strong data-method-count>6</strong>
             </div>
           </div>
         </div>
         <div class="lab-render renderer-panel">
-          <header class="render-title"><span>Rendered image</span><h4>The renderer draws the scene</h4><p class="renderer-description">String count, spacing, and position become the visible guitar.</p></header>
-          <div class="lab-connection">
-            <span>scene</span><span aria-hidden="true">→</span
-            ><strong>renderer</strong><span aria-hidden="true">→</span
-            ><span>pixels</span>
-          </div>
+          <header class="render-title"><span>Rendered image</span></header>
           <div class="guitar-viewport">
             <img
               id="method-image"
@@ -281,16 +267,14 @@
           <div class="pixel-boundary">
             <span class="boundary-lock" aria-hidden="true">↳</span>
             <p>
-              <strong>The inverse program receives only the image.</strong><br />The inverse
-              does not receive the scene specification.
+              <strong>The inverse program receives only the image.</strong>
             </p>
           </div>
         </div>
         <div class="lab-inverse answer-panel answer-panel-inverse">
-          <header class="arm-title inverse-title"><span>Inverse program</span><h4>Image → answer</h4></header>
-          <p class="arm-definition">READ ONLY THE IMAGE PIXELS</p>
+          <header class="arm-title inverse-title"><span>Inverse program</span></header>
           <p class="lab-instruction">
-            <b>1. Locate the bridge</b> and inspect its pixels.
+            <b>1. Locate the bridge.</b>
           </p>
           <div class="bridge-zoom">
             <svg
@@ -305,10 +289,10 @@
                 width="512"
                 height="512"
               /></svg
-            ><span>Original pixels · magnified detail</span>
+            >
           </div>
           <p class="lab-instruction">
-            <b>2. Count dark runs.</b> Each dip is a string.
+            <b>2. Count dark runs.</b>
           </p>
           <svg
             id="method-profile"
@@ -340,10 +324,7 @@
             >
               105 / 255
             </text>
-            <text x="0" y="109" fill="#9fb5d7" font-size="9">
-              left → right across the bridge
-            </text>
-          </svg>
+            </svg>
           <div
             id="method-runs"
             class="measured-runs"
@@ -374,18 +355,10 @@
           <h4><span class="verifier-label">VERIFIER</span> Compare the answers</h4>
           <p>
             <span class="agreement-equation"><span>Forward <strong data-comparison-count>6</strong></span><span aria-label="equals">=</span><span>Inverse <strong data-comparison-count>6</strong></span></span>
-            <span class="agreement-explanation">The verifier repeats this check on 72 scenes from three fixed seeds.</span>
-          </p>
-          <a href="programs.html#verification"
-            >Image-replacement test →</a
-          >
-        </div>
+            </p>
+          </div>
       </div>
-      <figcaption>
-        Brightness traces use the original image pixels. The enlarged regions and rows are chosen for display; the inverse program finds the bridge from the pixels on its own.
-        <a href="programs.html#programs">Read the original question and full source.</a>
-      </figcaption>
-    </figure>
+      </figure>
 </div></section>
 
 <section id="animation"><div class="wrap wide">

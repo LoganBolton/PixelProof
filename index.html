@@ -139,6 +139,7 @@
   <h2>Main takeaways</h2>
   <ol class="takeaways">
     <li><strong>Generation can be steered.</strong> Ask for a topic, such as music or sports, or for where in the image the answer lies. <a href="steering.html">More details →</a></li>
+    <li><strong>One question, many variations.</strong> Each question is a program, so it can generate unlimited new images. The same forward and inverse programs work on every one.</li>
     <li><strong>The data is diverse and scalable.</strong> Agents kept producing new questions for the whole run. Only 0.002% of question pairs were near-duplicates by embedding similarity. <a href="results.html#generation">More details →</a></li>
     <li><strong>Models fine-tuned on the data get better.</strong> Open models improve on held-out questions (<span class="gain">+10.7</span> points) and on external benchmarks (<span class="gain">+1.3</span> points). <a href="results.html#training">More details →</a></li>
     <li><strong>The inverse program that reads the image catches errors coding agents make.</strong> For 29% of kept questions, it flagged a mistake that the agent then fixed. <a href="programs.html#inverse-catch">More details →</a></li>
@@ -147,7 +148,6 @@
 
 <section id="variations"><div class="wrap wide">
   <h2>One question, many variations</h2>
-  <p class="var-key">Each question is a program, so it can generate unlimited new images. The same forward and inverse programs work on every one.</p>
   <div class="gv" id="gv">
     <div class="gv-head">
       <p class="gv-q"><em>Question: How many strings does the guitar have?</em></p>

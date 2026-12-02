@@ -77,7 +77,7 @@
     },
     "profile-band-checkpoint-count": {
       question: "How many black markers are inside the blue band?", size: [1100, 650],
-      crop: [42, 0, 1018, 650],  /* trim the empty margins left and right of the plot outline */
+      crop: [108, 103, 885, 426],  /* crop to the black plot frame, dropping the title, axis labels and legend */
       scene: function () {
         return ["trace_values", "lower_values", "upper_values"].map(function (f, i) {
           return "<div" + (i ? "" : ' class="hot"') + "><dt>" + f + "</dt><dd>6 numbers</dd></div>";

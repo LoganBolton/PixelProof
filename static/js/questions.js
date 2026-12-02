@@ -76,7 +76,8 @@
     state.choice = null;
     $("recorded-answer").hidden = true;
     $("reveal-answer").setAttribute("aria-expanded", "false");
-    $("reveal-answer").textContent = "Show answer";
+    $("reveal-answer").textContent = "Click to show answer";
+    delete $("reveal-answer").dataset.shown;
     updateChoiceStatus();
   }
 
@@ -115,8 +116,6 @@
         [...$("option-buttons").children].forEach((b) =>
           b.setAttribute("aria-pressed", String(b === button)),
         );
-        if ($("recorded-answer").hidden)
-          $("reveal-answer").textContent = "Check";
         updateChoiceStatus();
       });
       $("option-buttons").append(button);
@@ -394,14 +393,11 @@
   );
   $("reveal-answer").addEventListener("click", () => {
     if (!state.detail) return;
-    const reveal = $("recorded-answer").hidden;
-    $("recorded-answer").hidden = !reveal;
-    $("reveal-answer").setAttribute("aria-expanded", String(reveal));
-    $("reveal-answer").textContent = reveal
-      ? "Hide answer"
-      : state.choice === null
-        ? "Show answer"
-        : "Check";
+    // Same behaviour as the homepage cards: the button itself becomes the answer.
+    $("recorded-answer").hidden = false;
+    $("reveal-answer").setAttribute("aria-expanded", "true");
+    $("reveal-answer").dataset.shown = "true";
+    $("reveal-answer").textContent = `Answer: ${activeSample().answer}`;
     updateChoiceStatus();
   });
   ["previous-question", "next-question"].forEach((id, i) =>

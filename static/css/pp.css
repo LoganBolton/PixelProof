@@ -567,3 +567,8 @@ main h4 { margin: 1.25rem 0 .4rem; }
 .world-grid:not(.example-grid) .world-item:hover { border-color: #8f8877; box-shadow: 0 3px 10px rgba(40, 35, 20, .1); }
 .world-grid:not(.example-grid) .world-card { flex: 1; }
 .world-grid:not(.example-grid) .world-card img { border: 0; margin-bottom: .5rem; }
+/* pop-up: the answer button turns into the answer, like the homepage cards */
+#recorded-answer { display: none !important; }
+#reveal-answer { background: #fff; color: var(--ink); border: 1px solid #cfc9bb; border-radius: 999px; padding: .4rem .95rem; font-size: .9rem; font-weight: 500; }
+#reveal-answer:hover { border-color: #8f8877; background: #fff; color: var(--ink); }
+#reveal-answer[data-shown] { background: #e9f6ef; color: #12704b; border-color: #b9dcc9; font-weight: 600; cursor: default; }

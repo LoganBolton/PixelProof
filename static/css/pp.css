@@ -443,3 +443,8 @@ main h4 { margin: 1.25rem 0 .4rem; }
 @keyframes pipe-type5 { 0%, 24% { max-width: 0; } 30%, 100% { max-width: 100%; } }
 @media (max-width: 760px) { .pipes { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .pipe-arrow, .pipe-out img, .pipe-code code span { animation: none; } }
+.card-actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.card-reveal { background: #fff; color: var(--ink); border: 1px solid #cfc9bb; padding: .35rem .85rem; }
+.card-reveal:hover { background: #fff; border-color: #8f8877; }
+.card-reveal[data-shown] { border-color: #b9dcc9; }
+.card-more { font-style: italic; color: #8b8f98; align-self: center; }

@@ -232,7 +232,10 @@
       more.className = "card-more";
       more.textContent = "More details";
       more.addEventListener("click", () => openWorld(world));
-      item.append(button, reveal, more);
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+      actions.append(reveal, more);
+      item.append(button, actions);
       return item;
     }
     const details = document.createElement("details");

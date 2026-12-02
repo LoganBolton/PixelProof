@@ -150,13 +150,13 @@ td.delta-negative { color: var(--no); font-weight: 600; }
 .affil { color: var(--muted); font-size: .95rem; margin: 0 auto; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.6rem; }
 .links a, .links span { border: 1px solid var(--ink); border-radius: 4px; padding: .42rem .95rem; font-size: .95rem; font-weight: 500; color: var(--ink); }
-.links a:hover, .links a.primary { background: var(--ink); color: #fff; text-decoration: none; }
+.links a:hover { background: var(--ink); color: #fff; text-decoration: none; }
 .links span { border-color: var(--rule); color: var(--muted); }
 .hero-note { text-align: center; color: var(--muted); font-size: .85rem; margin: .8rem auto 0; }
 .homepage main > section { border-top: 1px solid var(--rule); }
 .homepage main > section.video { border-top: 0; padding-top: 1.75rem; }
 .homepage main > section h2 { margin-bottom: 1rem; }
-.video video { width: 100%; border: 1px solid var(--rule); background: #000; }
+.video video { display: block; width: 100%; max-width: 44rem; height: auto; margin: 0 auto; border: 1px solid var(--rule); background: #000; }
 .points li { margin-bottom: .6rem; }
 .row { display: grid; gap: .75rem; grid-template-columns: repeat(4, 1fr); margin-top: 1.5rem; }
 .row figure { margin: 0; }
@@ -178,6 +178,12 @@ pre.bib { max-width: var(--text); }
 .world-card:hover img { border-color: var(--ink); }
 .world-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .card-title { font-weight: 600; font-size: .98rem; }
+.world-item { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.card-details summary { cursor: pointer; font-size: .85rem; color: var(--muted); }
+.card-details p { font-size: .9rem; color: var(--muted); margin: .35rem 0 0; }
+details.fold > summary { cursor: pointer; }
+details.fold > summary h2 { display: inline; margin: 0; }
+details.fold[open] > summary { margin-bottom: 1rem; }
 .card-type { font-size: .8rem; color: var(--muted); }
 .card-question { font-size: .9rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .card-open, .homepage .card-type, .gallery-invitation { display: none; }

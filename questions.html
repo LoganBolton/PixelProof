@@ -36,23 +36,17 @@
       >
         <div class="container site-width">
           <div class="section-intro has-text-centered">
-            <p class="eyebrow"><a href="index.html">← Project overview</a></p>
             <h1 class="title is-3" id="questions-heading">
               Question gallery
             </h1>
-            <p>
-              Each world is one question, shown here with three instances. Select a question, choose an answer, and compare it with the recorded answer.
-            </p>
           </div>
           <noscript
             ><div class="notification">
-              The interactive explorer needs JavaScript. The
-              <a href="data/questions.json">question records</a> are available
-              as JSON.
+              Needs JavaScript.
             </div></noscript
           >
           <div id="explorer-loading" class="loading-state" role="status">
-            Loading recorded questions…
+            Loading…
           </div>
           <div
             id="explorer-error"
@@ -60,7 +54,7 @@
             role="alert"
             hidden
           >
-            We couldn’t load the question collection.
+            Couldn’t load.
             <button id="retry-load" class="text-button" type="button">
               Try again</button
             >.
@@ -68,11 +62,10 @@
           <div id="explorer" hidden>
             <div class="filter-bar">
               <label class="search-field"
-                ><span>Search questions</span
+                ><span>Search</span
                 ><input
                   id="question-search"
                   type="search"
-                  placeholder="Try “ring”, “color”, or “path”…"
                   autocomplete="off"
               /></label>
               <label
@@ -82,7 +75,7 @@
                 </select></label
               >
               <label
-                ><span>Discovery profile</span
+                ><span>Profile</span
                 ><select id="profile-filter">
                   <option value="">All profiles</option>
                 </select></label
@@ -101,11 +94,7 @@
               </button>
             </div>
             <div id="no-results" class="empty-state" hidden>
-              <h3>No matching worlds</h3>
-              <p>
-                Try another search or reset the filters to see the full
-                selection.
-              </p>
+              <p>No matches.</p>
             </div>
 
             <div
@@ -116,12 +105,9 @@
             ></div>
             <div id="gallery-sentinel" class="gallery-sentinel">
               <p id="gallery-progress" aria-live="polite"></p>
-              <button id="load-more" class="button is-rounded" type="button">Load more questions</button>
+              <button id="load-more" class="button is-rounded" type="button">Load more</button>
             </div>
-            <p class="selection-note">
-              Browse <span id="world-total">2,439</span> replay-verified worlds, with three instances each. Worlds that failed replay or were disputed in human review are not shown. Model-feedback-steered worlds have no discovery profile.
-            </p>
-          </div>
+            </div>
         </div>
       </section>
 
@@ -142,7 +128,7 @@
           >
             ←</button
           ><button id="next-question" type="button" aria-label="Next question">
-            Next question →</button
+            Next →</button
           ><button
             id="close-question"
             type="button"
@@ -153,19 +139,13 @@
           </button>
         </div>
       </div>
-      <p id="quiz-loading" class="loading-state" role="status" hidden>Loading this question…</p>
-      <div id="quiz-error" class="quiz-error" role="alert" hidden><p>This question couldn’t be loaded.</p><button id="retry-question" class="button is-rounded" type="button">Try again</button></div>
+      <p id="quiz-loading" class="loading-state" role="status" hidden>Loading…</p>
+      <div id="quiz-error" class="quiz-error" role="alert" hidden><p>Couldn’t load.</p><button id="retry-question" class="button is-rounded" type="button">Try again</button></div>
       <article
         class="question-viewer"
         id="question-viewer"
         aria-labelledby="world-title"
       >
-        <div class="viewer-topline">
-          <span id="world-experiment" class="experiment-label"></span
-          ><span class="replay-label"
-            ><span aria-hidden="true">✓</span> Replay verified</span
-          >
-        </div>
         <div class="viewer-body">
           <div class="visual-column">
             <button
@@ -178,40 +158,21 @@
                 id="question-image"
                 src="static/questions/profile-guitar-string-count/sample-1.png"
                 alt=""
-              /><span class="enlarge-hint" aria-hidden="true"
-                >⤢ Enlarge image</span
-              >
+              /><span class="enlarge-hint" aria-hidden="true">⤢</span>
             </button>
             <div class="sample-controls">
-              <span id="sample-label">Instance 1 of 3</span>
               <div
                 id="sample-buttons"
                 class="sample-buttons"
                 role="group"
                 aria-label="Choose recorded instance"
               ></div>
-              <button
-                class="text-button"
-                id="next-sample"
-                type="button"
-                aria-label="Next recorded instance"
-              >
-                Next <span aria-hidden="true">→</span>
-              </button>
+              </div>
             </div>
-            <p class="image-note">
-              Original image
-            </p>
-          </div>
           <div class="question-column">
-            <div class="world-tags">
-              <span id="world-profile"></span><span id="world-generator"></span>
-            </div>
             <h3 id="world-title" class="title is-4"></h3>
-            <span class="small-label">Original question</span>
             <blockquote id="question-text"></blockquote>
-            <fieldset id="quiz-options" class="quiz-options">
-              <legend>Choose your answer</legend>
+            <fieldset id="quiz-options" class="quiz-options" aria-label="Answer options">
               <div id="option-buttons"></div>
             </fieldset>
             <p
@@ -228,17 +189,13 @@
                 aria-expanded="false"
                 aria-controls="recorded-answer"
               >
-                Reveal recorded answer</button
+                Show answer</button
               ><button class="text-button" id="copy-link" type="button">
                 Copy link
               </button>
             </div>
             <div id="recorded-answer" class="answer-box" hidden>
-              <span class="small-label">Recorded answer</span
-              ><strong id="answer-text"></strong>
-              <p>
-                Computed by the world’s forward program.
-              </p>
+              <span class="small-label">Answer</span><strong id="answer-text"></strong>
             </div>
             <p
               id="copy-status"
@@ -247,30 +204,23 @@
               aria-live="polite"
             ></p>
             <details class="source-details">
-              <summary>Inspect the programs &amp; provenance</summary>
-              <p>
-                Read the exported sampler, renderer, and forward program, and
-                the inverse program. These
-                source files are provided for inspection; they are not run in
-                your browser.
-              </p>
+              <summary>Programs</summary>
               <div class="source-links">
                 <a
                   id="generator-source"
                   href="data/questions.json"
                   target="_blank"
                   rel="noopener"
-                  >Renderer and forward source ↗</a
+                  >Forward and renderer ↗</a
                 ><a
                   id="inverse-source"
                   href="data/questions.json"
                   target="_blank"
                   rel="noopener"
-                  >Inverse program ↗</a
+                  >Inverse ↗</a
                 >
               </div>
-              <p class="record-id" id="record-id"></p>
-            </details>
+              </details>
           </div>
         </div>
       </article>

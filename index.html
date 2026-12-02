@@ -106,14 +106,13 @@
   </ul>
   <p class="affil"><sup>1</sup>Auburn University &nbsp; <sup>2</sup>New York University &nbsp; <sup>3</sup>Victoria University of Wellington</p>
   <div class="links">
-    <span>Paper (arXiv, soon)</span>
+    <span>Paper (soon)</span>
     <a href="https://github.com/ProjectPixelProof/PixelProof">Code</a>
     <a href="https://huggingface.co/collections/PixelProof/models-and-datasets-6ab5721714129252f17c21fd">Models and data</a>
-    <a class="primary" href="questions.html">Question gallery</a>
+    <a href="questions.html">Question gallery</a>
   </div>
 </div></header>
 </div>
-<p class="hero-note">Every tile is a generated question. Click one to try it.</p>
 
 <section class="video" id="teaser"><div class="wrap wide">
   <video controls playsinline preload="none" width="1920" height="1080" poster="static/videos/pixelproof-teaser-poster.jpg" aria-label="PixelProof teaser video">
@@ -134,18 +133,18 @@
 </div></section>
 
 <section id="abstract"><div class="wrap wide">
-  <h2>Abstract</h2>
+  <details class="fold"><summary><h2>Abstract</h2></summary>
   <p>From pre-training on human-written tokens to reinforcement learning on verifiable rewards (RLVR), cheaply verifiable data is the fuel for current large language models. RLVR works in mathematics and similar domains because the labels are verifiable by construction. Constructing this loop outside math, especially in vision, is an open challenge.</p>
   <p>We introduce PixelProof, a method that takes human-written prompts and automatically synthesizes new visual-question images in Python, with labels that are verified by the generation loop itself, without human supervision. PixelProof describes a set of questions with three Python programs: a <em>forward program</em> that turns a scene specification into the expected answer, a <em>renderer</em> that draws the image, and an <em>inverse program</em> that works from the image alone, with image-processing tools, to derive its own answer. Comparing the forward answer (what was designed) with the inverse answer (what is observed) self-supervises the generation.</p>
   <p>Generation can be steered toward a human-defined topic such as music, toward where in the image the evidence lies, and toward harder questions. Five coding agents working across nine visual reasoning directions produced over 2,400 verified question worlds (over 850,000 image–question pairs). Fine-tuning three open-weight models on these questions improves accuracy on held-out questions by 10.7 points on average, and by 1.3 points on average across 15 external benchmarks.</p>
+</details>
 </div></section>
 
 <section id="questions"><div class="wrap wide">
-  <h2>Try a question</h2>
-  <p class="lead">Each world is a reusable question with its own programs. Click one to answer it and compare with the recorded answer.</p>
-  <noscript><p class="notification">The gallery needs JavaScript. The <a href="data/questions.json">question records</a> are available as JSON.</p></noscript>
-  <div id="explorer-loading" class="loading-state" role="status">Loading questions…</div>
-  <div id="explorer-error" class="notification" role="alert" hidden>The questions could not be loaded. <button id="retry-load" class="text-button" type="button">Try again</button>.</div>
+  <h2>Example questions</h2>
+  <noscript><p class="notification">Needs JavaScript.</p></noscript>
+  <div id="explorer-loading" class="loading-state" role="status">Loading…</div>
+  <div id="explorer-error" class="notification" role="alert" hidden>Couldn’t load. <button id="retry-load" class="text-button" type="button">Try again</button>.</div>
   <div id="explorer" hidden>
     <div class="filter-bar">
       <label class="search-field"><span>Search</span><input id="question-search" type="search" autocomplete="off"></label>
@@ -157,24 +156,22 @@
     <div id="no-results" class="empty-state" hidden><p>No matching worlds.</p></div>
     <div id="world-grid" class="world-grid" role="group" aria-label="Select a question world"></div>
     <div id="gallery-sentinel" class="gallery-sentinel"><p id="gallery-progress" aria-live="polite"></p><button id="load-more" type="button">Load more</button></div>
-    <p style="margin:1.75rem 0 0"><a href="questions.html">Browse all <span id="world-total"></span> worlds in the gallery →</a></p>
+    <p style="margin:1.75rem 0 0"><a href="questions.html">Explore full dataset →</a></p>
   </div>
 </div></section>
 
 <section id="method"><div class="wrap wide">
   <h2>How it works</h2>
-  <p>A <em>question world</em> is a small Python package written by a coding agent. A sampler draws a scene specification; the forward program computes the answer from that specification; the renderer draws the image. The inverse program never sees the specification. It receives only the image and must recover the same answer by measuring pixels.</p>
-  <p>A world is accepted only if the two answers agree on every sampled scene. When they disagree, the mismatch goes back to the agent as feedback, and the agent repairs the renderer, the question, or the inverse program. Once a world is accepted it can produce new verified instances without any further model call.</p>
+  <p>A coding agent writes each question as programs. The forward program computes the answer from the scene; the inverse program must recover it from the image alone. The question is kept only if the two agree.</p>
 </div>
 <div class="wrap wide">
   <figure>
     <img src="static/images/paper/method.png" width="2247" height="880" alt="Diagram of a question world: sampler and forward program, renderer, inverse program, and the verifier that compares the two answers.">
-    <figcaption>One question world. The forward program computes the answer from the scene specification, the inverse program recovers it from the rendered image, and the verifier accepts the world when they agree.</figcaption>
   </figure>
 </div>
 <div class="wrap wide">
-  <h3 style="margin:2rem 0 .6rem">Watch an inverse program read the image</h3>
-  <p class="lead">The animation replays the recorded steps of one world: the scene, the rendering, and each measurement the inverse program makes. <a href="animations.html">See all 20 animations →</a></p>
+  <h3 style="margin:2rem 0 .6rem">An inverse program reading an image</h3>
+  <p class="lead"><a href="animations.html">All 20 animations →</a></p>
 </div>
 <div class="wrap wide">
   <div class="ppa" data-src="static/animations/019/manifest.json"></div>
@@ -182,14 +179,14 @@
 
 <section id="beyond"><div class="wrap wide">
   <h2>3D scenes and photographs</h2>
-  <p>The loop is not tied to flat drawings. The agent can build its scene in Blender, or hand its own rendering to an image-editing model and get a photograph of the same scene back. Either way the rule stays the same: the inverse program has to read the answer from the pixels, or the question is not kept. <a href="3d-scenes-and-photographs.html">More examples →</a></p>
+  <p>The same loop works in Blender and on photographs. <a href="3d-scenes-and-photographs.html">More examples →</a></p>
 </div>
 <div class="wrap wide">
   <div class="row">
-    <figure><img src="static/blender/rings/1.jpg" width="1024" height="1024" loading="lazy" alt="Blender render of two metal rings"><figcaption>Blender: are the two rings linked?</figcaption></figure>
-    <figure><img src="static/blender/pulley/1.jpg" width="1024" height="1024" loading="lazy" alt="Blender render of a pulley system"><figcaption>Blender: how much does the pulley multiply the force?</figcaption></figure>
-    <figure><img src="static/photographs/cup_two_handles_1_rendering.jpg" width="768" height="768" loading="lazy" alt="Program rendering of a cup"><figcaption>The agent's rendering: does the cup have two handles?</figcaption></figure>
-    <figure><img src="static/photographs/cup_two_handles_1_photograph.jpg" width="768" height="768" loading="lazy" alt="Photograph of the same cup"><figcaption>The same scene as a photograph</figcaption></figure>
+    <figure><img src="static/blender/rings/1.jpg" width="1024" height="1024" loading="lazy" alt="Blender render of two metal rings"><figcaption>Are the two rings linked?</figcaption></figure>
+    <figure><img src="static/blender/pulley/1.jpg" width="1024" height="1024" loading="lazy" alt="Blender render of a pulley system"><figcaption>How much does the pulley multiply the force?</figcaption></figure>
+    <figure><img src="static/photographs/cup_two_handles_1_rendering.jpg" width="768" height="768" loading="lazy" alt="Program rendering of a cup"><figcaption>Rendering: does the cup have two handles?</figcaption></figure>
+    <figure><img src="static/photographs/cup_two_handles_1_photograph.jpg" width="768" height="768" loading="lazy" alt="Photograph of the same cup"><figcaption>Same scene, as a photograph</figcaption></figure>
   </div>
 </div></section>
 
@@ -220,7 +217,7 @@
           >
             ←</button
           ><button id="next-question" type="button" aria-label="Next question">
-            Next question →</button
+            Next →</button
           ><button
             id="close-question"
             type="button"
@@ -231,19 +228,13 @@
           </button>
         </div>
       </div>
-      <p id="quiz-loading" class="loading-state" role="status" hidden>Loading this question…</p>
-      <div id="quiz-error" class="quiz-error" role="alert" hidden><p>This question couldn’t be loaded.</p><button id="retry-question" class="button" type="button">Try again</button></div>
+      <p id="quiz-loading" class="loading-state" role="status" hidden>Loading…</p>
+      <div id="quiz-error" class="quiz-error" role="alert" hidden><p>Couldn’t load.</p><button id="retry-question" class="button" type="button">Try again</button></div>
       <article
         class="question-viewer"
         id="question-viewer"
         aria-labelledby="world-title"
       >
-        <div class="viewer-topline">
-          <span id="world-experiment" class="experiment-label"></span
-          ><span class="replay-label"
-            ><span aria-hidden="true">✓</span> Replay verified</span
-          >
-        </div>
         <div class="viewer-body">
           <div class="visual-column">
             <button
@@ -256,40 +247,21 @@
                 id="question-image"
                 src="static/questions/profile-guitar-string-count/sample-1.png"
                 alt=""
-              /><span class="enlarge-hint" aria-hidden="true"
-                >⤢ Enlarge image</span
-              >
+              /><span class="enlarge-hint" aria-hidden="true">⤢</span>
             </button>
             <div class="sample-controls">
-              <span id="sample-label">Instance 1 of 3</span>
               <div
                 id="sample-buttons"
                 class="sample-buttons"
                 role="group"
                 aria-label="Choose recorded instance"
               ></div>
-              <button
-                class="text-button"
-                id="next-sample"
-                type="button"
-                aria-label="Next recorded instance"
-              >
-                Next <span aria-hidden="true">→</span>
-              </button>
+              </div>
             </div>
-            <p class="image-note">
-              Original image
-            </p>
-          </div>
           <div class="question-column">
-            <div class="world-tags">
-              <span id="world-profile"></span><span id="world-generator"></span>
-            </div>
             <h3 id="world-title"></h3>
-            <span class="small-label">Original question</span>
             <blockquote id="question-text"></blockquote>
-            <fieldset id="quiz-options" class="quiz-options">
-              <legend>Choose your answer</legend>
+            <fieldset id="quiz-options" class="quiz-options" aria-label="Answer options">
               <div id="option-buttons"></div>
             </fieldset>
             <p
@@ -306,17 +278,13 @@
                 aria-expanded="false"
                 aria-controls="recorded-answer"
               >
-                Reveal recorded answer</button
+                Show answer</button
               ><button class="text-button" id="copy-link" type="button">
                 Copy link
               </button>
             </div>
             <div id="recorded-answer" class="answer-box" hidden>
-              <span class="small-label">Recorded answer</span
-              ><strong id="answer-text"></strong>
-              <p>
-                Computed by the world’s forward program.
-              </p>
+              <span class="small-label">Answer</span><strong id="answer-text"></strong>
             </div>
             <p
               id="copy-status"
@@ -325,30 +293,23 @@
               aria-live="polite"
             ></p>
             <details class="source-details">
-              <summary>Inspect the programs &amp; provenance</summary>
-              <p>
-                Read the exported sampler, renderer, and forward program, and
-                the inverse program. These
-                source files are provided for inspection; they are not run in
-                your browser.
-              </p>
+              <summary>Programs</summary>
               <div class="source-links">
                 <a
                   id="generator-source"
                   href="data/questions.json"
                   target="_blank"
                   rel="noopener"
-                  >Renderer and forward source ↗</a
+                  >Forward and renderer ↗</a
                 ><a
                   id="inverse-source"
                   href="data/questions.json"
                   target="_blank"
                   rel="noopener"
-                  >Inverse program ↗</a
+                  >Inverse ↗</a
                 >
               </div>
-              <p class="record-id" id="record-id"></p>
-            </details>
+              </details>
           </div>
         </div>
       </article>

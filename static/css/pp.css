@@ -400,3 +400,4 @@ main h4 { margin: 1.25rem 0 .4rem; }
 .head h1 span { color: var(--ink); }
 .takeaways a { color: var(--muted); font-size: .9rem; }
 .gain { color: #12704b; font-weight: 600; }
+.takeaways strong { display: block; }

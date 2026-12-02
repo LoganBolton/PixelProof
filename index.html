@@ -12,8 +12,10 @@
 <link rel="stylesheet" href="static/css/pp-anim.css">
 <script src="static/js/questions.js" defer></script>
 <script src="static/js/pp-anim.js" defer></script>
+<script src="static/js/paper.js" defer></script>
 
 <link rel="stylesheet" href="static/css/pp.css">
+<link rel="stylesheet" href="static/css/method-lab.css">
 </head>
 <body class="homepage">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -162,44 +164,228 @@
 <section id="variations"><div class="wrap wide">
   <h2>One question, many variations</h2>
   <p class="var-key">Each question is a program, so it can generate unlimited new images. The same forward and inverse programs work on every one.</p>
-  <div class="var" id="var">
-    <div class="var-pick" role="group" aria-label="Choose a variation">
-      <button type="button" aria-pressed="true" data-i="0"><img src="static/questions/profile-guitar-string-count/sample-1.png" alt="">1</button>
-      <button type="button" aria-pressed="false" data-i="1"><img src="static/questions/profile-guitar-string-count/sample-2.png" alt="">2</button>
-      <button type="button" aria-pressed="false" data-i="2"><img src="static/questions/profile-guitar-string-count/sample-3.png" alt="">3</button>
-    </div>
-    <p class="var-q"><em>Question: How many strings does the guitar have?</em></p>
-    <div class="var-cols">
-      <div class="var-col fwd">
-        <h3>Forward program</h3>
-        <p>Reads the answer from the scene.</p>
-        <pre>string_count: <b id="var-scene">6</b></pre>
-        <p class="var-ans">Answer <strong id="var-fwd">6</strong></p>
+  <figure
+      class="verification-map method-laboratory"
+      aria-labelledby="verification-map-title"
+    >
+      <div class="lab-heading">
+        <div>
+          <span class="lab-kicker">FORWARD AND INVERSE PROGRAMS</span>
+          <h3 id="verification-map-title">How many strings are visible?</h3>
+          <p>
+            The forward program reads the specified string count. The inverse program counts strings in the image.
+          </p>
+        </div>
+        <div
+          class="map-instances"
+          role="group"
+          aria-label="Method example instance"
+        >
+          <button type="button" data-method-sample="0" aria-label="Recorded guitar instance 1" aria-pressed="true"><img src="static/questions/profile-guitar-string-count/sample-1.png" alt=""><span>01</span></button
+          ><button type="button" data-method-sample="1" aria-label="Recorded guitar instance 2" aria-pressed="false"><img src="static/questions/profile-guitar-string-count/sample-2.png" alt=""><span>02</span></button
+          ><button type="button" data-method-sample="2" aria-label="Recorded guitar instance 3" aria-pressed="false"><img src="static/questions/profile-guitar-string-count/sample-3.png" alt=""><span>03</span></button>
+        </div>
       </div>
-      <div class="var-col img">
-        <h3>Rendered image</h3>
-        <img id="var-img" src="static/questions/profile-guitar-string-count/sample-1.png" alt="Rendered guitar for the selected variation">
+      <div class="lab-workbench">
+        <svg class="lab-wire-layer" aria-hidden="true">
+          <defs>
+            <marker
+              id="scene-arrowhead"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="5"
+              markerHeight="5"
+              orient="auto"
+            >
+              <path d="M0 0L10 5 0 10" fill="#e5a46f" />
+            </marker>
+            <marker
+              id="pixel-arrowhead"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="5"
+              markerHeight="5"
+              orient="auto"
+            >
+              <path d="M0 0L10 5 0 10" fill="#79acfa" />
+            </marker>
+          </defs>
+          <path
+            id="scene-wire"
+            stroke="#e5a46f"
+            marker-end="url(#scene-arrowhead)"
+          />
+          <path
+            id="pixel-wire"
+            stroke="#79acfa"
+            marker-end="url(#pixel-arrowhead)"
+          />
+        </svg>
+        <div class="lab-source answer-panel answer-panel-forward">
+          <header class="arm-title forward-title"><span>Forward program</span><h4>Scene → answer</h4></header><p class="arm-input-label">READ THE SCENE SPECIFICATION</p>
+          <div class="lab-json">
+
+            <p>
+              <span>string_count:</span> <strong data-method-count>6</strong>
+            </p>
+            <p><span>string_span:</span> <b id="method-span">36</b></p>
+            <p><span>offset_x:</span> <b id="method-offset">−23</b></p>
+            <p class="json-secondary">…and other scene properties</p>
+
+          </div>
+          <div class="lab-branch"><span>↓ compute the decision</span></div>
+          <div class="lab-forward">
+            <h4>The count is specified directly</h4>
+            <code>return scene["string_count"]</code>
+            <p>For this question, the forward computation is a single lookup.</p>
+            <div class="lab-output">
+              <span>Forward answer</span><strong data-method-count>6</strong>
+            </div>
+          </div>
+        </div>
+        <div class="lab-render renderer-panel">
+          <header class="render-title"><span>Rendered image</span><h4>The renderer draws the scene</h4><p class="renderer-description">String count, spacing, and position become the visible guitar.</p></header>
+          <div class="lab-connection">
+            <span>scene</span><span aria-hidden="true">→</span
+            ><strong>renderer</strong><span aria-hidden="true">→</span
+            ><span>pixels</span>
+          </div>
+          <div class="guitar-viewport">
+            <img
+              id="method-image"
+              src="static/questions/profile-guitar-string-count/sample-1.png"
+              alt="Recorded guitar instance with six visible strings"
+              loading="lazy"
+            /><svg viewBox="0 0 512 512" aria-hidden="true">
+              <rect
+                id="method-bridge-box"
+                x="172"
+                y="390"
+                width="122"
+                height="46"
+                fill="none"
+                stroke="#346ed8"
+                stroke-width="3"
+              />
+              <path
+                id="method-bridge-leader"
+                d="M294 413H505"
+                stroke="#346ed8"
+                stroke-width="2"
+                stroke-dasharray="6 5"
+              />
+            </svg>
+          </div>
+          <div class="pixel-boundary">
+            <span class="boundary-lock" aria-hidden="true">↳</span>
+            <p>
+              <strong>The inverse program receives only the image.</strong><br />The inverse
+              does not receive the scene specification.
+            </p>
+          </div>
+        </div>
+        <div class="lab-inverse answer-panel answer-panel-inverse">
+          <header class="arm-title inverse-title"><span>Inverse program</span><h4>Image → answer</h4></header>
+          <p class="arm-definition">READ ONLY THE IMAGE PIXELS</p>
+          <p class="lab-instruction">
+            <b>1. Locate the bridge</b> and inspect its pixels.
+          </p>
+          <div class="bridge-zoom">
+            <svg
+              id="method-crop"
+              viewBox="172 390 122 46"
+              role="img"
+              aria-label="Magnified original pixels around the guitar bridge"
+            >
+              <image
+                id="method-crop-image"
+                href="static/questions/profile-guitar-string-count/sample-1.png"
+                width="512"
+                height="512"
+              /></svg
+            ><span>Original pixels · magnified detail</span>
+          </div>
+          <p class="lab-instruction">
+            <b>2. Count dark runs.</b> Each dip is a string.
+          </p>
+          <svg
+            id="method-profile"
+            viewBox="0 0 344 112"
+            role="img"
+            aria-label="Brightness across the bridge row"
+          >
+            <line
+              x1="0"
+              x2="344"
+              y1="67.06"
+              y2="67.06"
+              stroke="#7595c5"
+              stroke-dasharray="4 5"
+            />
+            <polyline
+              id="method-profile-line"
+              points=""
+              fill="none"
+              stroke="#77aeff"
+              stroke-width="2"
+            />
+            <text
+              x="342"
+              y="62"
+              text-anchor="end"
+              fill="#9fb5d7"
+              font-size="10"
+            >
+              105 / 255
+            </text>
+            <text x="0" y="109" fill="#9fb5d7" font-size="9">
+              left → right across the bridge
+            </text>
+          </svg>
+          <div
+            id="method-runs"
+            class="measured-runs"
+            aria-label="Six dark runs"
+          >
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="row-agreement">
+            <span>Check 3 neighboring rows</span
+            ><strong id="method-row-counts">6 · 6 · 6</strong>
+          </div>
+          <div class="lab-output">
+            <span>Inverse answer</span><strong data-method-count>6</strong>
+          </div>
+        </div>
       </div>
-      <div class="var-col inv">
-        <h3>Inverse program</h3>
-        <p>Sees only the image. Counts the dark lines crossing the bridge.</p>
-        <p class="var-ans">Answer <strong id="var-inv">6</strong></p>
+      <div class="lab-comparison">
+        <svg
+          viewBox="0 0 1000 48"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M100 0V16Q100 24 112 24H480L500 42" stroke="#e5a46f" />
+          <path d="M900 0V16Q900 24 888 24H520L500 42" stroke="#79acfa" />
+        </svg>
+        <div>
+          <span class="comparison-mark" aria-hidden="true">=</span>
+          <h4><span class="verifier-label">VERIFIER</span> Compare the answers</h4>
+          <p>
+            <span class="agreement-equation"><span>Forward <strong data-comparison-count>6</strong></span><span aria-label="equals">=</span><span>Inverse <strong data-comparison-count>6</strong></span></span>
+            <span class="agreement-explanation">The verifier repeats this check on 72 scenes from three fixed seeds.</span>
+          </p>
+          <a href="programs.html#verification"
+            >Image-replacement test →</a
+          >
+        </div>
       </div>
-    </div>
-  </div>
-  <script>
-  (function () {
-    var answers = ["6", "7", "8"], root = document.getElementById("var");
-    root.querySelectorAll(".var-pick button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var i = +b.dataset.i;
-        root.querySelectorAll(".var-pick button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-        document.getElementById("var-img").src = "static/questions/profile-guitar-string-count/sample-" + (i + 1) + ".png";
-        ["var-scene", "var-fwd", "var-inv"].forEach(function (id) { document.getElementById(id).textContent = answers[i]; });
-      });
-    });
-  })();
-  </script>
+      <figcaption>
+        Brightness traces use the original image pixels. The enlarged regions and rows are chosen for display; the inverse program finds the bridge from the pixels on its own.
+        <a href="programs.html#programs">Read the original question and full source.</a>
+      </figcaption>
+    </figure>
 </div></section>
 
 <section id="animation"><div class="wrap wide">

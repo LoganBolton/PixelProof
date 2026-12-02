@@ -554,7 +554,7 @@ main h4 { margin: 1.25rem 0 .4rem; }
 .gv-vline::before { content: ""; position: absolute; left: 0; top: 0; bottom: 8px; width: 2px; background: currentColor; }
 .gv-vline::after, .gv-vshort::after, .gv-inv .gv-vline::after { border-top-color: currentColor; }
 .gv-fwd code { font-size: .7rem; }
-@media (min-width: 821px) { .gv-r2::before, .gv-r2::after, .gv-r2 span { display: none; } }
+@media (min-width: 821px) { #gv .gv-r2::before, #gv .gv-r2::after, #gv .gv-r2 span { display: none; } }
 @media (max-width: 820px) {
   .gv-wire { display: none; }
   .gv-arrow { width: 2px; margin: .5rem auto; }
@@ -572,3 +572,41 @@ main h4 { margin: 1.25rem 0 .4rem; }
 #reveal-answer { background: #fff; color: var(--ink); border: 1px solid #cfc9bb; border-radius: 999px; padding: .4rem .95rem; font-size: .9rem; font-weight: 500; }
 #reveal-answer:hover { border-color: #8f8877; background: #fff; color: var(--ink); }
 #reveal-answer[data-shown] { background: #e9f6ef; color: #12704b; border-color: #b9dcc9; font-weight: 600; cursor: default; }
+
+/* question-world tabs and the other worlds' panels */
+.gv[hidden] { display: none; }
+.gv-tabs-label { font-size: .85rem; color: var(--muted); margin: 0 0 .5rem; }
+.gv-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.gv-tabs button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: .6rem; padding: .45rem .7rem .45rem .45rem; background: #fff; border: 1px solid #d5cfc1; border-radius: 8px; min-width: 0; }
+.gv-tabs button img { width: 44px; height: 44px; object-fit: contain; border-radius: 4px; flex: none; background: #f7f5ef; }
+.gv-tabs button span { font-size: .9rem; font-weight: 600; color: var(--ink); line-height: 1.25; min-width: 0; }
+.gv-tabs button small { display: block; font-size: .75rem; font-weight: 400; color: var(--muted); }
+.gv-tabs button:hover { border-color: #8f8877; }
+.gv-tabs button[aria-selected="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.gv-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gv-alt .gv-view img { aspect-ratio: auto; }
+.gv-alt .gv-view[hidden], .gv-meas[hidden] { display: none; }
+.gv-alt .gv-r2 { margin-top: 4.9rem; }
+.gv-desc { font-size: .8rem; color: var(--fwd); background: #fff4e9; border: 1px solid #f0d9c2; border-radius: 4px; padding: .5rem .75rem; margin: .7rem 0 0; }
+.gv-meas svg { display: block; width: 100%; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
+.gv-meas svg text { font-size: 11px; fill: #5b6472; }
+.gv-meas .ring-mask-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.gv-meas figure { margin: 0; }
+.homepage .gv-meas figcaption { font-size: .78rem; color: var(--muted); text-align: center; margin-top: .25rem; }
+.gv-meas table { width: 100%; border-collapse: collapse; font-size: .8rem; margin: 0; }
+.gv-meas th, .gv-meas td { text-align: left; padding: .25rem .4rem; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.gv-meas thead th { color: var(--muted); font-size: .72rem; }
+.gv-meas tr.measurement-winner > * { background: #eef4ff; font-weight: 600; color: var(--inv); }
+.gv-meas .color-count { display: inline-flex; align-items: center; gap: .25rem; }
+.gv-meas .color-count i { width: .7rem; height: .7rem; border-radius: 2px; display: inline-block; }
+.gv-meas code { display: block; font-size: .75rem; color: var(--inv); background: #eef4ff; border-radius: 4px; padding: .45rem .7rem; }
+@media (max-width: 820px) { .gv-tabs { grid-template-columns: 1fr 1fr; } .gv-alt .gv-r2 { margin-top: .5rem; } }
+/* citation */
+.bib-wrap { position: relative; }
+.homepage pre.bib { max-width: none; background: #fff; border: 1px solid #d5cfc1; border-radius: 6px; padding: 1rem 5.5rem 1rem 1.1rem; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+#copy-bib { position: absolute; top: .6rem; right: .6rem; cursor: pointer; font: inherit; font-size: .8rem; font-weight: 500; padding: .3rem .8rem; }
+.homepage .gv-tabs button, .homepage .gv-tabs button[aria-selected="true"] { background: #fff !important; color: var(--ink) !important; flex-direction: row !important; align-items: center !important; }
+.homepage .gv-tabs button[aria-selected="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.homepage .gv-tabs button span { color: var(--ink) !important; }
+.homepage .gv-tabs button small { color: var(--muted) !important; }
+.gv-alt .gv-ans strong, .gv-alt .gv-match strong { font-size: 1.35rem; }

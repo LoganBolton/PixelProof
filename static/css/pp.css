@@ -4,7 +4,9 @@
 :root {
   --ink: #16181d;
   --muted: #5b6270;
-  --rule: #e3e5e9;
+  --rule: #ddd8cc;
+  --bg: #f4f1e9;
+  --title: #245bc4;
   --line: #c9cdd4;
   --wash: #f6f7f9;
   --accent: #1d4ed8;
@@ -19,7 +21,7 @@
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); }
 img, video, svg { max-width: 100%; }
 img, video { height: auto; display: block; }
 a { color: var(--accent); text-decoration: none; }
@@ -140,10 +142,11 @@ td.delta-negative { color: var(--no); font-weight: 600; }
 .head { text-align: center; }
 .hero .head {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: min(50rem, calc(100% - 2rem)); padding: 2rem 2rem 2.1rem; background: #fff; box-shadow: 0 0 2rem 2rem #fff;
+  width: min(50rem, calc(100% - 2rem)); padding: 2rem 2rem 2.1rem; background: var(--bg); box-shadow: 0 0 2rem 2rem var(--bg);
 }
 .head h1 { font-size: clamp(1.7rem, 4.2vw, 2.5rem); }
-.head h1 span { display: block; font-size: .62em; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: .45rem; }
+.head h1 { color: var(--title); }
+.head h1 span { display: block; font-size: .62em; font-weight: 500; color: var(--title); letter-spacing: 0; margin-top: .45rem; }
 .authors { list-style: none; padding: 0; margin: 1.6rem 0 .4rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.3rem; }
 .authors li { max-width: none; }
 .authors sup, .affil sup { color: var(--muted); font-size: .7em; }

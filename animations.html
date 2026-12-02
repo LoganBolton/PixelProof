@@ -34,7 +34,7 @@
           <h1>Animations of the forward and inverse programs</h1>
 <p>Each animation replays one world step by step. The <strong>forward program</strong> computes the answer from the scene specification. The renderer draws the image, one drawing call at a time. The <strong>inverse program</strong> receives only the finished image and recovers the answer. The 20 worlds are taken from the image-replacement test.</p>
           <nav class="page-contents" aria-label="On this page">
-            <a href="#viewer">Animation</a><a href="#browse">Search and filter</a><a href="#about">How the animations were made</a>
+            <a href="#viewer">Animation</a><a href="#browse">Search and filter</a>
           </nav>
         </div>
       </header>
@@ -89,46 +89,6 @@
           <ol class="anim-grid" id="anim-grid"></ol>
           <p class="anim-empty" id="anim-empty" hidden>No worlds match these filters.</p>
           <nav class="anim-pages" id="anim-pages" aria-label="Pages"></nav>
-        </div>
-      </section>
-
-      <section class="anim-section anim-about" id="about" aria-labelledby="about-heading">
-        <div class="container site-width">
-          <h2 id="about-heading">How the animations were made</h2>
-          <div class="anim-about-grid">
-            <div>
-              <h3>Worlds and scenes</h3>
-              <p>
-                Twenty of the 100 replay-verified, profile-steered worlds of the image-replacement test: four from each
-                coding-agent configuration, covering all nine discovery profiles. Each world’s own code ran offline on one exported
-                scene. The final image is pixel-identical to the dataset image of that scene, and the question is shown
-                verbatim.
-              </p>
-              <h3>Renderer</h3>
-              <p>
-                Drawing calls were recorded by wrapping the image library’s drawing functions. Each step shows the
-                statement that made the call and a box around the pixels it changed. When a renderer makes more than 60
-                calls, evenly spaced snapshots are shown and the counter says so. Renderers that draw at a higher
-                resolution are shown downscaled until the final frame.
-              </p>
-            </div>
-            <div>
-              <h3>Inverse program</h3>
-              <p>
-                Inverse values are the return values and local arrays of the inverse program’s functions on that run.
-                Only the first call of each function is recorded, so a step may say which call is shown, such as “red
-                shown”. Overlay colors and labels are added for display; long recorded lists are shortened with “…”.
-              </p>
-              <h3>Checks</h3>
-              <p>
-                Captions were drafted from the source code with help from coding agents, and every animation is checked
-                mechanically: forward, inverse, and recorded answers agree; each quoted code line occurs verbatim in the
-                program; each quoted value equals the recorded value; and point overlays land on drawn pixels. Some steps
-                add a drawing computed from recorded values, such as a fitted circle; each must reproduce a recorded
-                result before it is shown.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
     </main>

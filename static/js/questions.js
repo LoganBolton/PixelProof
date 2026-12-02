@@ -65,7 +65,6 @@
     $("recorded-answer").hidden = true;
     $("reveal-answer").setAttribute("aria-expanded", "false");
     $("reveal-answer").textContent = "Show answer";
-    $("copy-status").textContent = "";
     updateChoiceStatus();
   }
 
@@ -149,8 +148,6 @@
     $("quiz-loading").hidden = false;
     $("quiz-error").hidden = true;
     const collection = questionSet();
-    $("quiz-position").textContent =
-      `${number(collection.indexOf(world) + 1)} / ${number(collection.length)}`;
     $("previous-question").disabled = collection.length < 2;
     $("next-question").disabled = collection.length < 2;
     if (updateURL) setHash();
@@ -377,16 +374,6 @@
         ? "Show answer"
         : "Check";
     updateChoiceStatus();
-  });
-  $("copy-link").addEventListener("click", async () => {
-    const url = new URL(location.href);
-    url.hash = selectedHash();
-    try {
-      await navigator.clipboard.writeText(url.href);
-      $("copy-status").textContent = "Link copied";
-    } catch {
-      $("copy-status").textContent = `Copy this link: ${url.href}`;
-    }
   });
   ["previous-question", "next-question"].forEach((id, i) =>
     $(id).addEventListener("click", () => {

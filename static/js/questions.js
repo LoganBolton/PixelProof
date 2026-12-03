@@ -323,6 +323,12 @@
           ...EXAMPLES.keys(),
           "profile-linked-ring-panel",
           "profile-conditioned-fragmented-circle-center-cdefdbd958",
+          // swapped out of the opening rows on request
+          "steered-trace-regression-trend",
+          "steered-corner-parallel-continuation",
+          "steered-removable-plug-breach",
+          "steered-focal-disc-attribute-match",
+          "profile-dash-duty-correspondence",
         ]);
         state.worlds = [
           ...data.worlds.filter((world) => !seen.has(world.id)),

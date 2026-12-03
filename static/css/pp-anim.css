@@ -220,3 +220,14 @@ body .ppa.ppa .ppa-title { color: var(--ppa-muted); font-size: 17px; font-weight
 body .ppa.ppa .ppa-now { padding-top: 8px; }
 
 body .ppa.ppa .ppa-tile { position: absolute; background-repeat: no-repeat; pointer-events: none; }
+
+/* inverse steps ease in, expand and collapse instead of jumping */
+body .ppa.ppa .ppa-steps { gap: 0; }
+body .ppa.ppa .ppa-steps li { margin-top: 6px; max-height: 460px; overflow: hidden; opacity: 1;
+  transition: opacity .5s ease, max-height .55s ease, padding .55s ease, margin .55s ease, background-color .45s ease, border-color .45s ease, color .45s ease; }
+body .ppa.ppa .ppa-steps li.is-wait { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: 0; border-color: transparent; }
+body .ppa.ppa .ppa-steps li > i { transition: background-color .45s ease, color .45s ease; }
+body .ppa.ppa .ppa-more { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .55s ease, opacity .45s ease; }
+body .ppa.ppa .ppa-steps li.is-now .ppa-more { max-height: 340px; opacity: 1; }
+body .ppa.ppa .ppa-result { transition: opacity .45s ease; }
+body .ppa.ppa.is-measuring .ppa-steps li, body .ppa.ppa.is-measuring .ppa-more, body .ppa.ppa.is-capture .ppa-steps li, body .ppa.ppa.is-capture .ppa-more { transition: none; }

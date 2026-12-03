@@ -70,6 +70,7 @@
     var probes = [ T.render[0] + (T.render[1] - T.render[0]) * 0.9, T.fin[0] + 2, T.check[0] + 1];
     T.beats.forEach(function (b) { probes.push(b[0] + 1); });
     side.style.minHeight = '';
+    this.root.classList.add('is-measuring');  /* no easing while heights are measured */
     probes.forEach(function (t) {
       self.renderAt(t);
       ['scene', 'render', 'inverse', 'check'].forEach(function (p) { need = Math.max(need, self.panes[p].scrollHeight); });
@@ -77,6 +78,8 @@
     var pad = parseFloat(getComputedStyle(side).paddingTop) + parseFloat(getComputedStyle(side).paddingBottom);
     side.style.minHeight = Math.ceil(need + pad + 4) + 'px';
     this.keys = {};
+    void side.offsetHeight;
+    this.root.classList.remove('is-measuring');
   };
 
   Player.prototype.url = function (f) { return this.base + f; };
@@ -418,27 +421,30 @@
       var active = -1;
       for (var j2 = 0; j2 < k; j2++) if (t >= B[j2][0] && t < B[j2][1]) active = j2;
       var inFinal = t >= T.fin[0];
-      var steps = m.inverse.beats.map(function (bt, j3) {
-        var state = inFinal || j3 < active ? 'is-done' : j3 === active ? 'is-now' : '';
-        var inner = '<b>' + esc(bt.title) + '</b>';
-        if (state === 'is-now') inner += '<pre class="ppa-code">' + hl(bt.code) + '</pre><span class="ppa-note">' + esc(bt.note) + '</span>';
-        if (!state) return '';  /* a step appears only once it starts executing */
-        return '<li class="' + state + '"><i>' + (j3 + 1) + '</i><div>' + inner + '</div></li>';
-      });
-      var F = m.inverse.final;
-      var fstate = inFinal ? 'is-now' : '';
-      var finner = '<b>' + esc(F.text || 'Decide') + '</b>';
-      if (inFinal) {
-        finner += '<pre class="ppa-code">' + hl(F.code) + '</pre>';
-        if (F.values.length) finner += '<div class="ppa-vals">' + F.values.map(function (v) {
-          return '<div>' + esc(v.label) + ' = <span>' + esc(v.value) + '</span></div>';
-        }).join('') + '</div>';
-        var showAns = t >= T.fin[0] + 2;
-        finner += '<div class="ppa-result" style="margin-top:8px;opacity:' + (showAns ? 1 : 0) + '">Answer <span class="ppa-chip pixels">' + esc(m.inverse.answer) + '</span></div>';
+      /* The list is built once; each step changes state by class so CSS can ease it in and out. */
+      if (!this.invItems) {
+        var F = m.inverse.final, ol = el('ol', 'ppa-steps'), items = [];
+        m.inverse.beats.forEach(function (bt, j3) {
+          var li = el('li', 'is-wait', '<i>' + (j3 + 1) + '</i><div><b>' + esc(bt.title) + '</b><div class="ppa-more"><pre class="ppa-code">' +
+            hl(bt.code) + '</pre><span class="ppa-note">' + esc(bt.note) + '</span></div></div>');
+          ol.appendChild(li); items.push(li);
+        });
+        var last = el('li', 'is-wait', '<i>' + (k + 1) + '</i><div><b>' + esc(F.text || 'Decide') + '</b><div class="ppa-more"><pre class="ppa-code">' + hl(F.code) + '</pre>' +
+          (F.values.length ? '<div class="ppa-vals">' + F.values.map(function (v) { return '<div>' + esc(v.label) + ' = <span>' + esc(v.value) + '</span></div>'; }).join('') + '</div>' : '') +
+          '<div class="ppa-result" style="margin-top:8px">Answer <span class="ppa-chip pixels">' + esc(m.inverse.answer) + '</span></div></div></div>');
+        ol.appendChild(last); items.push(last);
+        this.panes.inverse.innerHTML = ''; this.panes.inverse.appendChild(ol);
+        this.invItems = items; this.invAnswer = last.querySelector('.ppa-result');
       }
-      if (inFinal) steps.push('<li class="' + fstate + '"><i>' + (k + 1) + '</i><div>' + finner + '</div></li>');
-      var ihtml = '<ol class="ppa-steps">' + steps.join('') + '</ol>';
-      if (this.renderPane('inverse', ihtml)) this.panes.inverse.innerHTML = ihtml;
+      var states = this.invItems.map(function (li, j3) {
+        if (j3 === k) return inFinal ? 'is-now' : 'is-wait';
+        return inFinal || j3 < active ? 'is-done' : j3 === active ? 'is-now' : 'is-wait';
+      });
+      var showAns = t >= T.fin[0] + 2;
+      if (this.renderPane('inverse', states.join() + showAns)) {
+        this.invItems.forEach(function (li, j3) { li.className = states[j3]; });
+        this.invAnswer.style.opacity = showAns ? 1 : 0;
+      }
     }
 
     /* controls */

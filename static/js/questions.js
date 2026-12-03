@@ -27,6 +27,17 @@
       "How many black points are inside the blue band?",
     ],
   ]);
+  // Clearer card titles for questions whose recorded title says little about the task.
+  const TITLES = new Map([
+    [
+      "feedback-abductive-gate-selection",
+      "Which wedge must flip for the ball to reach the goal color?",
+    ],
+    [
+      "feedback-neighbourhood-parity-cascade",
+      "After the rounds, is the number of dark cells odd?",
+    ],
+  ]);
   const BATCH_SIZE = preview ? 12 : 48;
   const CACHE_SIZE = 32;
   const cache = new Map();
@@ -316,6 +327,9 @@
       )
         throw new Error("Invalid catalog");
       state.worlds = data.worlds;
+      state.worlds.forEach((world) => {
+        if (TITLES.has(world.id)) world.title = TITLES.get(world.id);
+      });
       if (preview) {
         // On the homepage, list questions already shown higher up the page last,
         // so the gallery opens on ones the reader has not seen yet.
@@ -329,6 +343,7 @@
           "steered-removable-plug-breach",
           "steered-focal-disc-attribute-match",
           "profile-dash-duty-correspondence",
+          "steered-share-difference-reveal",
         ]);
         state.worlds = [
           ...data.worlds.filter((world) => !seen.has(world.id)),

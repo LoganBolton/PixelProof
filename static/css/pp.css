@@ -656,8 +656,8 @@ main h4 { margin: 1.25rem 0 .4rem; }
 /* title fade: start fading sooner above the title */
 .hero .head::before { inset: -4.5rem -17rem -7rem;
   background: radial-gradient(ellipse closest-side, var(--bg) 0%, var(--bg) 46%, rgba(244, 241, 233, .93) 56%, rgba(244, 241, 233, .75) 67%, rgba(244, 241, 233, .45) 80%, rgba(244, 241, 233, .15) 92%, rgba(244, 241, 233, 0) 100%); }
-.hero .head::before { inset: -4rem -15rem -6.5rem; background: var(--bg);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 24%, #000 76%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 72%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 24%, #000 76%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 72%, transparent);
+.hero .head::before { inset: -4rem -15rem -7.5rem; background: var(--bg);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 24%, #000 76%, transparent), linear-gradient(to bottom, transparent, #000 17%, #000 76%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 24%, #000 76%, transparent), linear-gradient(to bottom, transparent, #000 17%, #000 76%, transparent);
   -webkit-mask-composite: source-in; mask-composite: intersect; }
 .hero .head::before { background: #fff; }

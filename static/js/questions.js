@@ -344,6 +344,7 @@
           "steered-focal-disc-attribute-match",
           "profile-dash-duty-correspondence",
           "steered-share-difference-reveal",
+          "image-support-steered-route-interval-compare-087a2d3a75",
         ]);
         state.worlds = [
           ...data.worlds.filter((world) => !seen.has(world.id)),

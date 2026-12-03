@@ -90,8 +90,16 @@
     var n = steps.length;
     var dt = clamp(9 / n, 0.2, 2.4);
     var T = {};
-    T.scene = [0, 11];
-    T.render = [T.scene[1], T.scene[1] + n * dt + 1.2];
+    T.scene = [0, 10];
+    /* A step that groups many drawing calls gets extra time, so its calls can appear one after another. */
+    T.rstart = []; T.rlen = [];
+    var racc = 0;
+    steps.forEach(function (end, i) {
+      var count = end - (i ? steps[i - 1] : -1);
+      var len = count > 1 ? clamp(1.2 + count * 0.1, Math.max(dt, 1.6), 4.6) : dt;
+      T.rstart.push(racc); T.rlen.push(len); racc += len;
+    });
+    T.render = [T.scene[1], T.scene[1] + racc + 1.2];
     T.dt = dt;
     var inv0 = T.render[1], scan = 1.5, beat = 4.5, fin = 5.0;
     /* A step with a `reveal` list highlights its regions one at a time, pauses, then shows its labels. */
@@ -324,15 +332,21 @@
     /* stage: blank -> frames -> final + overlays */
     var blankO = phase === 'scene' ? 1 : 1 - ease((t - T.render[0]) / 0.25);
     this.blank.style.opacity = blankO;
-    var steps = this.steps, n = steps.length, nf = this.frames.length, dt = T.dt;
-    var fi = phase === 'render' ? Math.floor((t - T.render[0]) / dt) : (phase === 'scene' ? -1 : n);
+    var steps = this.steps, n = steps.length, nf = this.frames.length, rt = t - T.render[0];
+    var fi = phase === 'scene' ? -1 : n;
+    if (phase === 'render') { fi = 0; while (fi + 1 < n && rt >= T.rstart[fi + 1]) fi++; }
     fi = Math.min(fi, n - 1);
+    var dt = fi >= 0 ? T.rlen[fi] : T.dt, st0 = fi >= 0 ? T.rstart[fi] : 0;
     var endPrev = fi > 0 ? steps[fi - 1] : -1, endCur = fi >= 0 ? steps[fi] : -1;
     for (var i = 0; i < nf; i++) {
       var o = 0;
       if (phase === 'render') {
         if (i <= endPrev) o = 1;
-        else if (i <= endCur) o = ease((t - T.render[0] - fi * dt) / Math.min(0.3, dt * 0.8));
+        else if (i <= endCur) {
+          /* calls in a grouped step are drawn in turn over the first three quarters of the step */
+          var cnt = endCur - endPrev, each = cnt > 1 ? dt * 0.75 / cnt : 0;
+          o = ease((rt - st0 - (i - endPrev - 1) * each) / (cnt > 1 ? Math.max(0.12, each) : Math.min(0.3, dt * 0.8)));
+        }
       }
       this.frames[i].style.opacity = o;
     }
@@ -341,7 +355,7 @@
     /* changed-region box */
     var f = fi >= 0 && fi < n && phase === 'render' ? m.render.frames[endCur] : null;
     if (f && f.box && endCur - endPrev === 1) {
-      var since = t - T.render[0] - fi * dt, life = Math.max(0.42, dt * 1.6);
+      var since = rt - st0, life = Math.max(0.42, dt * 1.6);
       var bo = since < life ? 1 - ease((since - life * 0.45) / (life * 0.55)) : 0;
       this.box.style.left = (f.box[0] * 100) + '%'; this.box.style.top = (f.box[1] * 100) + '%';
       this.box.style.width = ((f.box[2] - f.box[0]) * 100) + '%'; this.box.style.height = ((f.box[3] - f.box[1]) * 100) + '%';
@@ -384,7 +398,7 @@
       var cur = Math.max(0, fi);
       var fr = m.render.frames[steps[cur]];
       var first = m.render.frames[(cur > 0 ? steps[cur - 1] : -1) + 1];
-      var since2 = t - T.render[0] - cur * dt;
+      var since2 = rt - st0;
       var typed = clamp(since2 / Math.min(1.4, dt * 0.6), 0, 1);
       var list = '';
       for (var q = Math.max(0, cur - 4); q <= cur; q++) {

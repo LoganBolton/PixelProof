@@ -188,17 +188,6 @@
     }
     if ("ResizeObserver" in window) new ResizeObserver(draw).observe(flow); else draw();
     window.addEventListener("load", draw);
-    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!still && "IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          io.disconnect();
-          flow.querySelectorAll(".lp-step").forEach(function (s) { s.style.setProperty("--d", (+s.dataset.k * 0.75).toFixed(2) + "s"); s.classList.add("gv-anim"); });
-        });
-      }, { threshold: 0.35 });
-      io.observe(flow);
-    }
   })();
   </script>
 </div></section>

@@ -666,3 +666,41 @@ main h4 { margin: 1.25rem 0 .4rem; }
 @keyframes gv-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .gv .gv-anim { animation: gv-in .5s ease both; animation-delay: var(--d, 0s); }
 @media (prefers-reduced-motion: reduce) { .gv .gv-anim { animation: none; } }
+
+/* the generation loop */
+.lp { background: #fff; border: 1px solid #d5cfc1; border-radius: 8px; padding: 1.4rem 1.3rem 1rem; box-shadow: 0 2px 8px rgba(40, 35, 20, .06); --fwd: #b65b25; --inv: #285bd4; --scene: #5b6472; }
+.lp-flow { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 4.6rem minmax(0, 1.25fr) 4.6rem minmax(0, 1.25fr) 4.6rem minmax(0, 1.05fr); align-items: stretch; padding-bottom: 6.2rem; }
+.lp-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.lp-wires text { font-size: .78rem; font-weight: 600; }
+.lp-box { border: 1px solid #d5cfc1; border-radius: 8px; padding: .9rem .8rem; background: #fcfbf8; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; min-width: 0; }
+.lp-box h3 { font-size: 1rem; font-weight: 600; margin: 0; }
+.lp-box p { font-size: .8rem; color: var(--muted); margin: 0; max-width: none; }
+.lp-icon { font-family: var(--mono); font-weight: 700; font-size: .95rem; background: #16181d; color: #fff; border-radius: 6px; padding: .3rem .55rem; }
+.lp-world ul { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; width: 100%; }
+.lp-world li { font-size: .76rem; font-weight: 600; border-radius: 4px; padding: .3rem .2rem; margin: 0; max-width: none; }
+.lp-world .s { background: #eef0f3; color: var(--scene); } .lp-world .r { background: #f1eee6; color: #16181d; }
+.lp-world .f { background: #fff4e9; color: var(--fwd); } .lp-world .i { background: #eef4ff; color: var(--inv); }
+.lp-verify { background: #f6faf7; border-color: #b9dcc9; }
+.lp-box .lp-eq { font-size: 1.02rem; color: #16181d; font-weight: 600; }
+.lp-eq .f { color: var(--fwd); } .lp-eq .i { color: var(--inv); }
+.lp-verify em { font-style: normal; font-size: .74rem; font-weight: 600; color: #12704b; background: #e9f6ef; border-radius: 999px; padding: .2rem .6rem; margin-top: .15rem; }
+.lp-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem; width: 100%; max-width: 8.5rem; }
+.lp-thumbs img { width: 100%; aspect-ratio: 1; object-fit: contain; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
+.lp-arrow { position: relative; align-self: center; height: 2px; margin: 0 5px; color: var(--scene); }
+.lp-arrow::before { content: ""; position: absolute; left: 0; right: 8px; top: 0; height: 2px; background: currentColor; }
+.lp-arrow::after { content: ""; position: absolute; right: 0; top: -5px; border-left: 9px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.lp-arrow span { position: absolute; left: 0; right: 8px; bottom: 7px; text-align: center; font-size: .74rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.lp-ok { color: #12704b; } .lp-ok span { color: #12704b; }
+.lp .gv-anim { animation: gv-in .5s ease both; animation-delay: var(--d, 0s); }
+@media (max-width: 820px) {
+  .lp-flow { grid-template-columns: 1fr; padding-bottom: 0; gap: 0; }
+  .lp-wires { display: none; }
+  .lp-arrow { width: 2px; height: 2rem; margin: .4rem auto; }
+  .lp-arrow::before { left: 0; right: auto; top: 0; bottom: 8px; width: 2px; height: auto; }
+  .lp-arrow::after { left: -5px; right: auto; top: auto; bottom: 0; border: 0; border-top: 9px solid currentColor; border-left: 6px solid transparent; border-right: 6px solid transparent; }
+  .lp-arrow span { left: 12px; right: auto; bottom: auto; top: .4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .lp .gv-anim { animation: none; } }
+.lp-verify em { white-space: nowrap; font-size: .7rem; padding: .2rem .5rem; }
+.lp-notes { display: none; }
+@media (max-width: 820px) { .lp-notes { display: flex; flex-direction: column; gap: .3rem; margin: 1rem 0 0; font-size: .8rem; font-weight: 600; color: #5b6472; text-align: center; max-width: none; } .lp-notes .bad { color: #c2261d; } }

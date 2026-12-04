@@ -146,6 +146,63 @@
   </ol>
 </div></section>
 
+<section id="loop"><div class="wrap wide">
+  <h2>The generation loop</h2>
+  <div class="lp" id="lp">
+    <div class="lp-flow" id="lp-flow">
+      <svg class="lp-wires" aria-hidden="true">
+        <defs>
+          <marker id="lp-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10z" fill="#c2261d"/></marker>
+          <marker id="lp-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10z" fill="#5b6472"/></marker>
+        </defs>
+        <g class="lp-step" data-k="7"><path id="lp-fail" fill="none" stroke="#c2261d" stroke-width="2" marker-end="url(#lp-red)"/><text id="lp-fail-t" text-anchor="middle" fill="#c2261d">✗ mismatch: the report goes back and the agent repairs</text></g>
+        <g class="lp-step" data-k="8"><path id="lp-next" fill="none" stroke="#5b6472" stroke-width="2" marker-end="url(#lp-grey)"/><text id="lp-next-t" text-anchor="middle" fill="#5b6472">next episode builds on the kept questions</text></g>
+      </svg>
+      <div class="lp-box lp-agent lp-step" data-k="0" id="lp-agent"><span class="lp-icon" aria-hidden="true">&gt;_</span><h3>Coding agent</h3><p>instructions + past questions</p></div>
+      <div class="lp-arrow lp-step" data-k="1"><span>writes</span></div>
+      <div class="lp-box lp-world lp-step" data-k="2"><h3>Question world</h3>
+        <ul><li class="s">Sampler</li><li class="r">Renderer</li><li class="f">Forward program</li><li class="i">Inverse program</li></ul></div>
+      <div class="lp-arrow lp-step" data-k="3"><span>submits</span></div>
+      <div class="lp-box lp-verify lp-step" data-k="4" id="lp-verify"><h3>Verifier</h3>
+        <p class="lp-eq"><b class="f">forward</b> = <b class="i">inverse</b> ?</p><p>on fresh scenes</p><em>a program, not a VLM judge</em></div>
+      <div class="lp-arrow lp-ok lp-step" data-k="5"><span>✓ keep</span></div>
+      <div class="lp-box lp-keep lp-step" data-k="6" id="lp-keep"><h3>Verified questions</h3>
+        <div class="lp-thumbs"><img src="static/questions/profile-guitar-string-count/sample-1.png" alt=""><img src="static/questions/feedback-breach-relevel-depth/sample-1.png" alt=""><img src="static/questions/profile-cable-winding-terminal/sample-1.png" alt=""><img src="static/questions/steered-marked-articulation-search/sample-1.png" alt=""></div></div>
+    </div>
+    <p class="lp-notes"><span class="bad">✗ mismatch: the report goes back and the agent repairs</span><span>↺ next episode builds on the kept questions</span></p>
+  </div>
+  <script>
+  (function () {
+    var flow = document.getElementById("lp-flow");
+    function draw() {
+      var g = flow.getBoundingClientRect();
+      function box(id) { var r = document.getElementById(id).getBoundingClientRect(); return { x: r.left - g.left + r.width / 2, b: r.bottom - g.top }; }
+      var a = box("lp-agent"), v = box("lp-verify"), k = box("lp-keep"), base = Math.max(a.b, v.b, k.b);
+      function path(from, toX, y) { var r = 12; return "M" + from.x + " " + (from.b + 4) + "V" + (y - r) + "Q" + from.x + " " + y + " " + (from.x - r) + " " + y + "H" + (toX + r) + "Q" + toX + " " + y + " " + toX + " " + (y - r) + "V" + (a.b + 6); }
+      var y1 = base + 38, y2 = base + 78;
+      document.getElementById("lp-fail").setAttribute("d", path(v, a.x + 16, y1));
+      document.getElementById("lp-next").setAttribute("d", path(k, a.x - 16, y2));
+      var t1 = document.getElementById("lp-fail-t"), t2 = document.getElementById("lp-next-t");
+      t1.setAttribute("x", (a.x + v.x) / 2 + 8); t1.setAttribute("y", y1 - 8);
+      t2.setAttribute("x", (a.x + k.x) / 2); t2.setAttribute("y", y2 - 8);
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(draw).observe(flow); else draw();
+    window.addEventListener("load", draw);
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          io.disconnect();
+          flow.querySelectorAll(".lp-step").forEach(function (s) { s.style.setProperty("--d", (+s.dataset.k * 0.45).toFixed(2) + "s"); s.classList.add("gv-anim"); });
+        });
+      }, { threshold: 0.35 });
+      io.observe(flow);
+    }
+  })();
+  </script>
+</div></section>
+
 <section id="variations"><div class="wrap wide">
   <h2>Verification Examples</h2>
   <div class="gv-tabs" role="tablist" aria-label="Question examples"><button type="button" role="tab" aria-selected="true" data-world="0"><img src="static/questions/profile-guitar-string-count/sample-1.png" alt=""><span>Guitar strings<small>Count dark runs</small></span></button><button type="button" role="tab" aria-selected="false" data-world="2"><img src="static/questions/profile-band-checkpoint-count/sample-1.png" alt=""><span>Checkpoints in a band<small>Compare boundaries</small></span></button><button type="button" role="tab" aria-selected="false" data-world="1"><img src="static/questions/profile-linked-ring-panel/sample-1.png" alt=""><span>Interlocked rings<small>Connected components</small></span></button><button type="button" role="tab" aria-selected="false" data-world="3"><img src="static/questions/profile-conditioned-fragmented-circle-center-cdefdbd958/sample-1.png" alt=""><span>Circle center<small>Fit a circle</small></span></button></div>

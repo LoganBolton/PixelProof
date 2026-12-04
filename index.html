@@ -232,7 +232,9 @@
         v.map(function (x, j) { return (j * 344 / (v.length - 1)).toFixed(1) + "," + (90 - x / 255 * 80).toFixed(1); }).join(" "));
       wire();
     }
-    root.querySelectorAll(".gv-pick button").forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.i); }); });
+    root.querySelectorAll(".gv-pick button").forEach(function (b) {
+      b.addEventListener("click", function () { show(+b.dataset.i); if (window.gvPlay) window.gvPlay(root, true); });
+    });
     fetch("data/method-pixels.json").then(function (r) { return r.json(); }).then(function (d) { items = d.instances; show(0); }).catch(function () {});
   })();
   </script>

@@ -661,3 +661,8 @@ main h4 { margin: 1.25rem 0 .4rem; }
   mask-image: linear-gradient(to right, transparent, #000 24%, #000 76%, transparent), linear-gradient(to bottom, transparent, #000 17%, #000 76%, transparent);
   -webkit-mask-composite: source-in; mask-composite: intersect; }
 .hero .head::before { background: #fff; }
+
+/* verification examples play in sequence */
+@keyframes gv-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.gv .gv-anim { animation: gv-in .5s ease both; animation-delay: var(--d, 0s); }
+@media (prefers-reduced-motion: reduce) { .gv .gv-anim { animation: none; } }

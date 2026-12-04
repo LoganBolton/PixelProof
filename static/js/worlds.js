@@ -152,7 +152,7 @@
   };
 
   function build(k, entry) {
-    var W = WORLDS[entry.world], M = entry.displayMeasurements, ready = {};
+    var W = WORLDS[entry.world], M = entry.displayMeasurements, ready = {}, played = false;
     var panel = el("div", "gv gv-alt");
     panel.dataset.world = String(k); panel.hidden = true;
     panel.innerHTML =
@@ -179,6 +179,8 @@
         if (panel.querySelector('.gv-pick button[aria-pressed="true"]').dataset.i !== String(i)) return;
         box.replaceChildren();
         W.inverse(m, image, box);
+        if (panel.dataset.seen) window.gvPlay(panel, played);
+        played = true;
       });
     }
     panel.querySelectorAll(".gv-pick button").forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.i); }); });
@@ -186,17 +188,71 @@
     return panel;
   }
 
+  /* Play a panel as a sequence: scene, forward program and its answer, then the renderer, the image,
+   * each inverse step, the inverse answer, and finally the comparison. */
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function sequence(panel) {
+    function q(s) { return [].slice.call(panel.querySelectorAll(s)); }
+    var groups = [
+      q(".gv-fwd > .gv-scene-title, .gv-fwd > .gv-scene"),
+      q(".gv-fwd > .gv-vshort"),
+      q(".gv-fwd > h3:not(.gv-scene-title), .gv-fwd > code, .gv-fwd > .gv-code"),
+      q(".gv-fwd > .gv-vline:not(.gv-vshort)"),
+      q(".gv-a1"),
+      q(".gv-r1"),
+      q(".gv-img"),
+      q(".gv-r2, .gv-wire"),
+      q(".gv-inv > h3")
+    ];
+    /* each inverse step appears together with the picture under it */
+    var steps = q(".gv-meas > *");
+    if (!steps.length) steps = q(".gv-inv > *").filter(function (e) { return e.tagName !== "H3" && !e.classList.contains("gv-vline"); });
+    var group = null;
+    steps.forEach(function (e) {
+      if (e.classList.contains("gv-step") || e.classList.contains("gv-two") || !group) { group = []; groups.push(group); }
+      group.push(e);
+    });
+    groups.push(q(".gv-inv > .gv-vline"), q(".gv-a2"), q(".gv-r3, .gv-r4"), q(".gv-match"));
+    return groups.filter(function (g) { return g.length; });
+  }
+  window.gvPlay = function (panel, quick) {
+    if (still || panel.hidden) return;
+    var gap = quick ? 0.16 : 0.42;
+    sequence(panel).forEach(function (g, i) {
+      g.forEach(function (e) {
+        e.classList.remove("gv-anim");
+        e.style.setProperty("--d", (i * gap).toFixed(2) + "s");
+        void e.getBoundingClientRect();
+        e.classList.add("gv-anim");
+      });
+    });
+  };
+  var seen = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      seen.unobserve(en.target);
+      en.target.dataset.seen = "1";
+      window.gvPlay(en.target);
+    });
+  }, { threshold: 0.3 }) : null;
+  function watch(panel) { if (seen) seen.observe(panel); else panel.dataset.seen = "1"; }
+  document.querySelectorAll(".gv").forEach(watch);
+
   var host = document.getElementById("gv-alts");
   if (!host) return;
   var tabs = document.querySelectorAll(".gv-tabs button");
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t === tab)); });
-      document.querySelectorAll(".gv").forEach(function (p) { p.hidden = (p.dataset.world || "0") !== tab.dataset.world; });
+      document.querySelectorAll(".gv").forEach(function (p) {
+        p.hidden = (p.dataset.world || "0") !== tab.dataset.world;
+        if (!p.hidden) { p.dataset.seen = "1"; window.gvPlay(p); }
+      });
       window.dispatchEvent(new Event("resize"));
     });
   });
   fetch("data/method-examples.json").then(function (r) { return r.json(); }).then(function (data) {
     data.forEach(function (entry, i) { if (WORLDS[entry.world]) host.append(build(i + 1, entry)); });
+    host.querySelectorAll(".gv").forEach(watch);
   }).catch(function () {});
 })();

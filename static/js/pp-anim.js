@@ -93,7 +93,7 @@
     var n = steps.length;
     var dt = clamp(9 / n, 0.2, 2.4);
     var T = {};
-    T.scene = [0, 10];
+    T.scene = [0, 9];
     /* A step that groups many drawing calls gets extra time, so its calls can appear one after another. */
     T.rstart = []; T.rlen = [];
     var racc = 0;
@@ -104,7 +104,7 @@
     });
     T.render = [T.scene[1], T.scene[1] + racc + 1.2];
     T.dt = dt;
-    var inv0 = T.render[1], scan = 1.5, beat = 4.5, fin = 5.0;
+    var inv0 = T.render[1], scan = 1.5, beat = 3.75, fin = 5.0;
     /* A step with a `reveal` list highlights its regions one at a time, pauses, then shows its labels. */
     T.step = 0.3; T.pause = 1.0;
     T.scan = [inv0, inv0 + scan];
@@ -112,7 +112,7 @@
     var at = inv0 + scan;
     for (var j = 0; j < k; j++) {
       var rv = m.inverse.beats[j].reveal;
-      var len = rv ? 0.4 + rv.length * T.step + T.pause + 3.2 : beat;
+      var len = rv ? 0.4 + rv.length * T.step + T.pause + 2.45 : beat;
       T.beats.push([at, at + len]); at += len;
     }
     T.inverse = [inv0, at + fin];

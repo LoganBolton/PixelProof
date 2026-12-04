@@ -155,21 +155,21 @@
           <marker id="lp-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10z" fill="#c2261d"/></marker>
           <marker id="lp-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10z" fill="#5b6472"/></marker>
         </defs>
-        <g class="lp-step" data-k="7"><path id="lp-fail" fill="none" stroke="#c2261d" stroke-width="2" marker-end="url(#lp-red)"/><text id="lp-fail-t" text-anchor="middle" fill="#c2261d">✗ mismatch: the report goes back and the agent repairs</text></g>
+        <g class="lp-step" data-k="7"><path id="lp-fail" fill="none" stroke="#c2261d" stroke-width="2" marker-end="url(#lp-red)"/><text id="lp-fail-t" text-anchor="middle" fill="#c2261d">✗ mismatch: agent fixes environment and resubmits</text></g>
         <g class="lp-step" data-k="8"><path id="lp-next" fill="none" stroke="#5b6472" stroke-width="2" marker-end="url(#lp-grey)"/><text id="lp-next-t" text-anchor="middle" fill="#5b6472">next episode builds on the kept questions</text></g>
       </svg>
-      <div class="lp-box lp-agent lp-step" data-k="0" id="lp-agent"><span class="lp-icon" aria-hidden="true">&gt;_</span><h3>Coding agent</h3><p>instructions + past questions</p></div>
+      <div class="lp-box lp-agent lp-step" data-k="0" id="lp-agent"><span class="lp-icon" aria-hidden="true">&gt;_</span><h3>Coding agent</h3><p>instructions<br>+ past questions</p></div>
       <div class="lp-arrow lp-step" data-k="1"><span>writes</span></div>
       <div class="lp-box lp-world lp-step" data-k="2"><h3>Question world</h3>
         <ul><li class="s">Sampler</li><li class="r">Renderer</li><li class="f">Forward program</li><li class="i">Inverse program</li></ul></div>
       <div class="lp-arrow lp-step" data-k="3"><span>submits</span></div>
       <div class="lp-box lp-verify lp-step" data-k="4" id="lp-verify"><h3>Verifier</h3>
-        <p class="lp-eq"><b class="f">forward</b> = <b class="i">inverse</b> ?</p><p>on fresh scenes</p><em>a program, not a VLM judge</em></div>
+        <p class="lp-eq"><b class="f">forward</b> = <b class="i">inverse</b> ?</p><em>Python code checks answer,<br>no VLM judge</em></div>
       <div class="lp-arrow lp-ok lp-step" data-k="5"><span>✓ keep</span></div>
       <div class="lp-box lp-keep lp-step" data-k="6" id="lp-keep"><h3>Verified questions</h3>
         <div class="lp-thumbs"><img src="static/questions/profile-guitar-string-count/sample-1.png" alt=""><img src="static/questions/feedback-breach-relevel-depth/sample-1.png" alt=""><img src="static/questions/profile-cable-winding-terminal/sample-1.png" alt=""><img src="static/questions/steered-marked-articulation-search/sample-1.png" alt=""></div></div>
     </div>
-    <p class="lp-notes"><span class="bad">✗ mismatch: the report goes back and the agent repairs</span><span>↺ next episode builds on the kept questions</span></p>
+    <p class="lp-notes"><span class="bad">✗ mismatch: agent fixes environment and resubmits</span><span>↺ next episode builds on the kept questions</span></p>
   </div>
   <script>
   (function () {
@@ -194,7 +194,7 @@
         es.forEach(function (e) {
           if (!e.isIntersecting) return;
           io.disconnect();
-          flow.querySelectorAll(".lp-step").forEach(function (s) { s.style.setProperty("--d", (+s.dataset.k * 0.45).toFixed(2) + "s"); s.classList.add("gv-anim"); });
+          flow.querySelectorAll(".lp-step").forEach(function (s) { s.style.setProperty("--d", (+s.dataset.k * 0.75).toFixed(2) + "s"); s.classList.add("gv-anim"); });
         });
       }, { threshold: 0.35 });
       io.observe(flow);

@@ -20,6 +20,16 @@ PARENT = {"steering-gallery.html": "steering.html", "inverse-programs.html": "pr
 KEEP_CSS = ("pp-anim.css", "animations.css")
 FOOTER = ('<footer><div class="wrap wide">PixelProof · '
           '<a href="THIRD_PARTY_NOTICES.md">Credits and asset notices</a></div></footer>')
+# Google Analytics 4 (stream: https://loganbolton.github.io/), added to every page except redirects
+GA_ID = "G-20MSJ79173"
+GA_TAG = f"""<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', '{GA_ID}');
+</script>"""
 
 
 def nav(page):
@@ -48,6 +58,8 @@ for path in sorted(ROOT.glob("*.html")):
     s = re.sub(r'<meta property="og:url"[^>]*>\s*', "", s)
     s = re.sub(r'(src="static/js/[^"?]+)\?v=[0-9a-f]+', r"\1", s)
     s = s.replace("</head>", '<link rel="stylesheet" href="static/css/pp.css">\n</head>', 1)
+    if GA_ID not in s and 'http-equiv="refresh"' not in s:
+        s = re.sub(r'(<meta charset="utf-8"\s*/?>)', lambda m: m.group(1) + "\n" + GA_TAG, s, count=1)
     s = re.sub(r'<nav class="(?:site-nav|nav)" aria-label="Main navigation">.*?</nav>', lambda m: nav(path.name), s, count=1, flags=re.S)
     s = re.sub(r"<footer\b.*?</footer>", FOOTER, s, count=1, flags=re.S)
     s = re.sub(r"\n[ \t]*\n[ \t]*\n+", "\n\n", s)

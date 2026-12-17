@@ -1,6 +1,7 @@
-# PixelProof project website
+# PixelProof has moved
 
-Source of the project page for *PixelProof: Visual Question Generation through
-Forward–Inverse Agreement*.
+The PixelProof project website now lives at **https://projectpixelproof.github.io/** ([source](https://github.com/ProjectPixelProof/ProjectPixelProof.github.io)).
 
-Third-party notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Code: https://github.com/ProjectPixelProof/PixelProof
+
+This repository only redirects old `loganbolton.github.io/PixelProof` links to the new site.
